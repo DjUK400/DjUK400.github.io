@@ -92,6 +92,7 @@ details summary{cursor:pointer;color:var(--fk-blue);font-weight:600}
 .opt:disabled{cursor:default}
 .fb{font-weight:700;margin-top:12px}.fb.ok{color:var(--fk-ok)}.fb.bad{color:var(--fk-err)}
 .katex{font-size:1.08em}
+.tag{display:inline-block;font:700 12px var(--fk-body);padding:1px 7px;border-radius:4px;background:var(--fk-warn-bg);color:var(--fk-warn);vertical-align:middle}
 </style>
 <!--fk-dizajn:start-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +145,7 @@ details summary{cursor:pointer;color:var(--fk-blue);font-weight:600}
     <button data-tab="trans" role="tab">Transformacije grafika</button>
     <button data-tab="formule" role="tab">Formule</button>
     <button data-tab="vjezba" role="tab">Vježba</button>
+    <button data-tab="moj" role="tab">Moj način</button>
   </nav>
 </header>
 
@@ -344,6 +346,66 @@ details summary{cursor:pointer;color:var(--fk-blue);font-weight:600}
     <div class="mistake">\(\sin^{-1}x\) na kalkulatoru znači \(\arcsin x\), a ne \(\frac{1}{\sin x}\).</div>
     <div class="mistake">Kalkulator u stepenima (DEG) daje pogrešne rezultate za zadatke u radijanima (RAD), i obrnuto.</div>
     <div class="mistake">Kod \(\sin x=a\) zaboraviti drugo rješenje \(\pi-\arcsin a\), ili \(+2k\pi\).</div>
+  </div>
+</section>
+
+<!-- ================= MOJ NAČIN ================= -->
+<section class="tab" id="t-moj">
+  <div class="card">
+    <h2>Moj način: radijani → stepeni</h2>
+    <div class="hint"><b>Napomena.</b> Ovo je moj lični način računanja koji sam sam smislio. Nije zvanična metoda iz udžbenika i nije uvijek siguran: kod nekih imenilaca vodi do beskonačnih decimala, gdje se lako pogriješi. Na kraju je i siguran način kojim uvijek možeš provjeriti rezultat.</div>
+
+    <h3>Ideja</h3>
+    <p>Znam da je \(\pi=180^\circ\), pa je \(\frac{\pi}{6}=30^\circ\). Ako razlomak prepišem tako da mu imenilac bude 6, brojilac mi kaže koliko „šestina od π“ ima, a svaka je \(30^\circ\). Umjesto da množim sa 30, množim sa 3 i pomjerim decimalu jedno mjesto udesno, što je isto (3 · 10 = 30).</p>
+
+    <h3>1. slučaj: imenilac je 1, 2, 3 ili 6</h3>
+    <div class="step"><h3><span class="n">1</span>Proširi razlomak da imenilac bude 6</h3><div class="steps-body">Pomnoži i brojilac i imenilac istim brojem: \(\frac{6}{\text{imenilac}}\).</div></div>
+    <div class="step"><h3><span class="n">2</span>Brojilac pomnoži sa 3</h3></div>
+    <div class="step"><h3><span class="n">3</span>Pomjeri decimalu jedno mjesto udesno</h3><div class="steps-body">Kod cijelog broja to znači da dopišeš nulu (24 → 240), a kod decimalnog pomjeriš zarez (4,5 → 45). Dobijeni broj je ugao u stepenima.</div></div>
+    <div class="forms" style="margin-top:12px">
+      <div class="form"><div class="t">\(\dfrac{4\pi}{3}\)</div><p>\(\frac{4\pi}{3}=\frac{8\pi}{6}\) → \(8\cdot3=24\) → <b>240°</b></p></div>
+      <div class="form"><div class="t">\(\dfrac{5\pi}{6}\)</div><p>već je 6 → \(5\cdot3=15\) → <b>150°</b></p></div>
+      <div class="form"><div class="t">\(\dfrac{3\pi}{2}\)</div><p>\(\frac{3\pi}{2}=\frac{9\pi}{6}\) → \(9\cdot3=27\) → <b>270°</b></p></div>
+      <div class="form"><div class="t">\(2\pi\)</div><p>\(\frac{2\pi}{1}=\frac{12\pi}{6}\) → \(12\cdot3=36\) → <b>360°</b></p></div>
+    </div>
+
+    <h3>2. slučaj: imenilac nije 1, 2, 3 ni 6</h3>
+    <p>Tada prvo <b>dijelim</b>, pa <b>množim</b>, pa opet <b>množim</b>:</p>
+    <div class="step"><h3><span class="n">1</span>Podijeli imenilac i brojilac istim brojem</h3><div class="steps-body">Biram broj tako da imenilac postane 6, 3, 2 ili 1. Brojilac dijelim istim brojem, pa razlomak ostaje isti, ali brojilac može postati decimalan.</div></div>
+    <div class="step"><h3><span class="n">2</span>Pomnoži oba tako da imenilac bude 6</h3></div>
+    <div class="step"><h3><span class="n">3</span>Brojilac pomnoži sa 3 i pomjeri decimalu udesno</h3></div>
+    <div class="forms" style="margin-top:12px">
+      <div class="form"><div class="t">\(\dfrac{7\pi}{4}\)</div><p>÷2: \(\frac{3{,}5\pi}{2}\) → ·3: \(\frac{10{,}5\pi}{6}\) → \(10{,}5\cdot3=31{,}5\) → <b>315°</b></p></div>
+      <div class="form"><div class="t">\(\dfrac{\pi}{12}\)</div><p>÷2: \(\frac{0{,}5\pi}{6}\) → \(0{,}5\cdot3=1{,}5\) → <b>15°</b></p></div>
+      <div class="form"><div class="t">\(\dfrac{3\pi}{5}\)</div><p>÷5: \(\frac{0{,}6\pi}{1}\) → ·6: \(\frac{3{,}6\pi}{6}\) → \(3{,}6\cdot3=10{,}8\) → <b>108°</b></p></div>
+      <div class="form"><div class="t">\(\dfrac{5\pi}{9}\) <span class="tag">oprez</span></div><p>÷3: \(\frac{1{,}666\ldots\pi}{3}\) → ·2: \(\frac{3{,}333\ldots\pi}{6}\) → \(3{,}333\ldots\cdot3=10\) → <b>100°</b></p></div>
+    </div>
+
+    <h3>Gdje ovaj način nije siguran</h3>
+    <div class="mistake"><b>Beskonačne decimale.</b> Kad brojilac nije djeljiv brojem kojim dijeliš (npr. 5 : 3), dobiješ periodičan broj 1,666… Ako ga zaokružiš na 1,67, rezultat je 100,2° umjesto 100°.</div>
+    <div class="mistake"><b>Mnogo koraka.</b> Dijeljenje, množenje, množenje sa 3 i pomjeranje decimale: svaki korak je prilika za grešku na kolokvijumu.</div>
+    <div class="mistake"><b>Ugao bez π</b> (npr. 2 rad). Ovaj način tu ne važi, nego se množi sa \(\frac{180^\circ}{\pi}\approx57{,}3^\circ\): 2 rad ≈ 114,6°.</div>
+
+    <h3>Siguran način za provjeru</h3>
+    <p>Zamijeni \(\pi\) sa \(180^\circ\): <b>180 podijeli imeniocem, pa pomnoži brojiocem.</b> Broj 180 je djeljiv sa 2, 3, 4, 5, 6, 9, 10, 12, 15, 18, 20, 30, 36, 45, 60, 90, pa decimala gotovo nikad nema.</p>
+    <div class="forms">
+      <div class="form"><div class="t">\(\frac{5\pi}{9}\): \(180:9=20\), \(5\cdot20=100^\circ\)</div></div>
+      <div class="form"><div class="t">\(\frac{7\pi}{4}\): \(180:4=45\), \(7\cdot45=315^\circ\)</div></div>
+    </div>
+    <div class="why"><b>Zašto moj način radi?</b> Na imenilac 6 svodim zato što je \(180:6=30\), a 30 je lako: puta 3 pa dopišem nulu. Moj način je zapravo poseban slučaj sigurnog pravila, kad je imenilac 6.</div>
+  </div>
+
+  <div class="card">
+    <h2>Probaj moj način</h2>
+    <p class="mute" style="margin-top:0">Upiši ugao oblika \(\frac{k\pi}{n}\). Postupak se ispisuje korak po korak, a na kraju je provjera sigurnim načinom.</p>
+    <div class="row">
+      <input type="text" id="mjK" value="7" inputmode="numeric" style="width:90px" aria-label="Brojilac k">
+      <span class="big">π /</span>
+      <input type="text" id="mjN" value="4" inputmode="numeric" style="width:90px" aria-label="Imenilac n">
+      <button class="btn" id="mjGo">Izračunaj</button>
+    </div>
+    <div class="row" style="margin-top:10px" id="mjPresets"></div>
+    <div id="mjOut"></div>
   </div>
 </section>
 
@@ -556,6 +618,29 @@ function drawTrans(){const A=+$('#sA').value,B=+$('#sB').value,Ck=+$('#sC').valu
   if(A===0)h+='<div class="hint"><b>A = 0</b> daje konstantu y = D.</div>';
   $('#trInfo').innerHTML=h;render($('#trInfo'))}
 
+/* ---------- moj način ---------- */
+function decStr(n,d){ // n/d kao decimalni zapis; vraća {tex, rep}
+  const g=gcd(n,d);let dd=d/g;while(dd%2===0)dd/=2;while(dd%5===0)dd/=5;const rep=dd!==1;const v=n/d;
+  let s=rep?(Math.trunc(v*1000)/1000).toFixed(3):String(+v.toFixed(6));s=s.replace('.','{,}');return {tex:rep?s+'\\ldots':s,rep,v}}
+function mojNacin(){const out=$('#mjOut'),k=parseInt($('#mjK').value,10),n=parseInt($('#mjN').value,10);
+  if(!Number.isInteger(k)||!Number.isInteger(n)||n<=0||String(k)!==$('#mjK').value.trim().replace(/^\+/,'')||String(n)!==$('#mjN').value.trim()){out.innerHTML='<p class="err">Upiši cijele brojeve: brojilac k (može i negativan) i imenilac n &gt; 0.</p>';return}
+  let i=0,h='';const st=(t,b)=>`<div class="step"><h3><span class="n">${++i}</span>${t}</h3><div class="steps-body">${b||''}</div></div>`;
+  const kt=k===1?'':k===-1?'-':k,orig=n===1?kt+'\\pi':'\\frac{'+kt+'\\pi}{'+n+'}';let warn=false,num,numTex;
+  if([1,2,3,6].includes(n)){const f=6/n;num=k*f;numTex=String(num);
+    h+=st('Imenilac je '+n+', pa odmah proširujem do 6',f===1?`\\(${orig}\\) već ima imenilac 6.`:`Množim brojilac i imenilac sa ${f}: \\(${orig}=\\frac{${k}\\cdot${f}\\,\\pi}{${n}\\cdot${f}}=\\frac{${num}\\pi}{6}\\)`)}
+  else{const m=[6,3,2,1].find(x=>n%x===0),d=n/m,q=decStr(k,d);warn=q.rep;
+    h+=st('Dijelim imenilac i brojilac sa '+d,`Biram ${d} da imenilac postane ${m}: \\(${orig}=\\frac{${k}:${d}\\,\\pi}{${n}:${d}}=\\frac{${q.tex}\\,\\pi}{${m}}\\)`+(q.rep?`<div class="mistake"><b>Oprez:</b> ${k} : ${d} nije konačan decimalni broj. Odavde računaš sa beskonačnim decimalama i lako je pogriješiti pri zaokruživanju.</div>`:''));
+    const f=6/m,v=k/d*f;num=v;const q2=decStr(k*f,d);numTex=q2.tex;
+    h+=st(m===6?'Imenilac je već 6':'Množim oba sa '+f+' da imenilac bude 6',m===6?`\\(\\frac{${q.tex}\\,\\pi}{6}\\)`:`\\(\\frac{${q.tex}\\cdot${f}\\,\\pi}{${m}\\cdot${f}}=\\frac{${q2.tex}\\,\\pi}{6}\\)`)}
+  const t3=Math.round(num*3*1e9)/1e9,degV=Math.round(num*30*1e9)/1e9,t3s=ftex(t3),dg=ftex(degV);
+  h+=st('Brojilac množim sa 3',`\\(${numTex}\\cdot3=${t3s}\\)`+(warn&&Number.isInteger(t3)?' <span class="mute small">(decimale su nestale jer je rezultat tačno cijeli broj, ali samo ako ništa nisi zaokružio)</span>':''));
+  h+=st('Pomjeram decimalu udesno',`\\(${t3s}\\ \\to\\ ${dg}^\\circ\\)`);
+  const safe=Math.round(180/n*k*1e9)/1e9,div=180/n,kk=k<0?'('+k+')':k,ap=Math.abs(180*k/n*1e4-Math.round(180*k/n*1e4))>1e-6?'\\approx':'=';
+  h+=`<div class="ok-box"><div class="lbl">Rezultat</div><div class="big">\\(${orig}${ap}${dg}^\\circ\\)</div><p class="small mute" style="margin:6px 0 0">Provjera sigurnim načinom: \\(180:${n}=${ftex(div)}\\), \\(\\ ${ftex(div)}\\cdot${kk}${ap}${ftex(safe)}^\\circ\\) ${Math.abs(safe-degV)<1e-6?'✓':'✗'}</p></div>`;
+  out.innerHTML=h;render(out)}
+$('#mjGo').addEventListener('click',mojNacin);['#mjK','#mjN'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')mojNacin()}));
+[[4,3],[5,6],[3,2],[7,4],[1,12],[3,5],[5,9],[11,6]].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.textContent=k+'π/'+n;b.onclick=()=>{$('#mjK').value=k;$('#mjN').value=n;mojNacin()};$('#mjPresets').appendChild(b)});
+
 /* ---------- vježba ---------- */
 const QT=[['val','Tačne vrijednosti'],['d2r','Stepeni → radijani'],['r2d','Radijani → stepeni'],['kv','Kvadranti i znak'],['per','Period'],['id','Identiteti']];
 let qOn=new Set(QT.map(q=>q[0])),sc={ok:0,all:0,st:0};
@@ -604,7 +689,7 @@ function answer(btn,o){const ok=o===cur.c;sc.all++;if(ok){sc.ok++;sc.st++}else s
 $('#qNext').addEventListener('click',newQ);
 
 /* ---------- start ---------- */
-function init(){if(go.d)return;go.d=1;draw();baseTable();reduce();drawTrans();newQ();render(document.body)}
+function init(){if(go.d)return;go.d=1;draw();baseTable();reduce();drawTrans();newQ();mojNacin();render(document.body)}
 function go(){const l=document.querySelector('link[href*="katex.min.css"]');if(l&&!l.sheet&&!go.w){go.w=1;l.addEventListener('load',()=>{KOUT=null;init()});l.addEventListener('error',init);setTimeout(()=>{if(!go.d)init()},1500);return}init()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
