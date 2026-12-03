@@ -4,7 +4,7 @@ Pitanja sa prvog testa, novembar 2026: SP Građevinarstvo A i B, SP Geodezija; i
 
 1. Šta proučava informatika?
 (Bilo na: Građevinarstvo A)
-Informatika (Dreyfus, 1962: information + automatique) je interdisciplinarna nauka o prikupljanju, obradi, čuvanju i prenosu informacija; proučava sastav, funkciju, organizaciju, razvoj i funkcionisanje informacionih sistema sa kompjuterskom podrškom. Temelji: kompjuterske, informacione i telekomunikacione nauke.
+Informatika povezuje podatke, algoritme, računarske sisteme i ljude. Nauka o prikupljanju, predstavljanju, obradi, čuvanju i prenosu informacija; obuhvata hardver, softver, podatke, mreže i informacione sisteme. Naziv: Philippe Dreyfus, 1962.
 
 2. Kako će AI promijeniti arhitekturu, građevinarstvo i geodeziju?
 (Bilo na: Građevinarstvo A)
@@ -44,7 +44,7 @@ Preneseni (strani) ključ – FK je atribut koji je ključ u drugom entitetu i p
 
 11. Podatak, informacija i znanje
 (Bilo na: Geodezija)
-Podatak je sirov, kodiran zapis činjenice (npr. 14 °C). Informacija je podatak obrađen i stavljen u kontekst (u prostoriji je 14 °C u 9 h). Znanje je tumačenje informacije i njena upotreba za odluku. Tok: podaci → obrada i kontekst → informacija → tumačenje i odluka.
+Vrijednost nastaje kada podatke stavimo u kontekst i upotrijebimo ih. Podatak: sirov zapis (14 °C); informacija: u prostoriji je 14 °C u 9 časova; znanje: uporediti sa komforom, sezonom i prethodnim mjerenjima. Podaci → obrada i kontekst → informacija → tumačenje i odluka.
 
 12. AI agenti (vještački inteligentni agenti)
 (Bilo na: Geodezija)
@@ -68,7 +68,7 @@ Pristup odozdo nagore, globalnog karaktera: prikupljaju se ulazna i izlazna doku
 
 17. Zašto su Bulova algebra i tranzistor važni za razvoj računara?
 (Bilo na: Građevinarstvo B)
-Bulova algebra (AND, OR, NOT; vrijednosti 1/0) je logička osnova digitalnih kola i procesora. Tranzistor (1947) je elektronski prekidač koji tu logiku fizički ostvaruje; zamijenio je lampe pa su računari manji, pouzdaniji i jeftiniji, a vodi do integrisanih kola (1958) i mikroprocesora (Intel 4004, 1971).
+Bulova algebra: logičke tvrdnje (AND, OR, NOT) mogu se formalizovati i realizovati elektronskim kolima – Džordž Bul → formalna logika → digitalna kola i procesori. Tranzistor (1947): manji, pouzdaniji i energetski efikasniji sistemi; vodi do integrisanih kola (1958) i mikroprocesora Intel 4004 (1971), „računara na jednom čipu“.
 
 18. Razlika između tradicionalnog programiranja i mašinskog učenja
 (Bilo na: Građevinarstvo B)

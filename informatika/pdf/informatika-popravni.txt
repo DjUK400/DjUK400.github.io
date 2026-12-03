@@ -4,10 +4,13 @@ Pitanja sa prvog testa, novembar 2026: SP Građevinarstvo A i B, SP Geodezija; i
 
 1. Šta proučava informatika?
 (Bilo na: Građevinarstvo A)
-Naziv je dao francuski naučnik Philippe Dreyfus 1962. spajanjem riječi information i automatique. Informatika je nauka sa interdisciplinarnim karakterom.
-Šta proučava: prikupljanje, predstavljanje, obradu, čuvanje i prenos informacija; po skripti – sastav, funkciju, organizaciju, razvoj i funkcionisanje informacionih sistema sa kompjuterskom podrškom, kao i strukturu i svojstva informacije i zakonitosti informacionih djelatnosti. Obuhvata hardver, softver, podatke, mreže i informacione sisteme.
-Definicija: integralna nauka o informacijama u najširem smislu, koja proučava zakonitosti u informaciono-dokumentacionoj djelatnosti, a razvila se primjenom tehničkih sredstava za obradu podataka, u prvom redu računara.
-Temelji: kompjuterske nauke, informacione nauke i telekomunikacione nauke.
+Izvor: prezentacija „Uvod u informatiku – prvi dio“, slajd 2 i 21 (doslovno, latinicom).
+Informatika povezuje podatke, algoritme, računarske sisteme i ljude.
+
+ - Nauka o prikupljanju, predstavljanju, obradi, čuvanju i prenosu informacija.
+ - Obuhvata računarski hardver, softver, podatke, mreže i informacione sisteme.
+ - Danas je temelj digitalnih usluga, naučnog istraživanja i poslovanja.
+Naziv ove discipline prvi je dao francuski naučnik Filip Drajfus (Philippe Dreyfus) 1962. god, spajajući prva dva sloga riječi information i posljednja dva sloga riječi automatique.
 
 2. Kako će AI promijeniti arhitekturu, građevinarstvo i geodeziju?
 (Bilo na: Građevinarstvo A)
@@ -92,14 +95,13 @@ Preneseni ključevi mogu imati i drugo ime, što se definiše i kao uloga atribu
 
 11. Podatak, informacija i znanje
 (Bilo na: Geodezija)
-Razlika između podatka, informacije i znanja:
+Izvor: prezentacija „Uvod u informatiku – prvi dio“, slajd 3 (doslovno, latinicom).
+Vrijednost nastaje kada podatke stavimo u kontekst i upotrijebimo ih.
 
- - Podatak je sirov zapis (npr. 14 °C).
- - Informacija je podatak stavljen u kontekst (npr. u prostoriji je 14 °C u 9 časova).
- - Znanje je tumačenje informacije i njena upotreba za odluku (npr. upoređivanje sa komforom, sezonom i prethodnim mjerenjima).
-Tok je: podaci → obrada i kontekst → informacija → tumačenje i odluka.
-Pojam podatka i informacije:
-Podatak je kodirana predstava o nekoj činjenici iz realnog svijeta. Obradom podatka nastaje informacija. Informacija je protumačeni podatak o nekoj pojavi iz realnog svijeta. (podaci - input, obrada - proces, informacija – output)
+ - Podatak: sirov zapis: 14 °C
+ - Informacija: u prostoriji je 14 °C u 9 časova.
+ - Znanje: uporediti sa komforom, sezonom i prethodnim mjerenjima.
+Podaci → obrada i kontekst → informacija → tumačenje i odluka
 
 12. AI agenti (vještački inteligentni agenti)
 (Bilo na: Geodezija)
@@ -172,9 +174,20 @@ Romb može postojati samo u slabim vezama.
 
 17. Zašto su Bulova algebra i tranzistor važni za razvoj računara?
 (Bilo na: Građevinarstvo B)
-Bulova algebra (Džordž Bul, XIX vijek) formalizovala je logiku sa dvije vrijednosti (tačno/netačno, 1/0) i operacijama AND, OR i NOT. Pošto računar radi sa dva stanja, Bulova algebra je postala matematička osnova digitalnih kola: svaka logička operacija se ostvaruje kolom, a od njih se grade sabirači, memorija i procesori. Linija razvoja: formalna logika → digitalna kola → procesori.
-Tranzistor (1947) je elektronski prekidač koji ostvaruje ta dva stanja. Zamijenio je elektronske lampe (ENIAC ih je imao 18.000), pa su računari postali manji, pouzdaniji, brži i energetski efikasniji. 1954. silicijumski tranzistor (Texas Instruments) snižava cijenu; 1958. Kilby i Noyce razvijaju integrisana kola; 1971. Intel 4004, prvi mikroprocesor („računar na jednom čipu“).
-Zaključak: Bulova algebra daje logiku po kojoj računar radi, a tranzistor fizički način da se ta logika izvede masovno i jeftino – zajedno su omogućili savremeni računar.
+Izvor: prezentacija „Uvod u informatiku – prvi dio“, slajd 15, 19 i 50–52 (doslovno, latinicom).
+Bulova algebra: temelj digitalne logike (slajd 15)
+Logičke tvrdnje mogu se formalizovati i kasnije realizovati elektronskim kolima.
+
+ - AND – tačno ako su oba uslova tačna.
+ - OR – tačno ako je bar jedan uslov tačan.
+ - NOT – obrće logičku vrijednost.
+Džordž Bul (XIX vijek) → formalna logika → digitalna kola i procesori
+Tranzistor (slajd 19): manji, pouzdaniji i energetski efikasniji sistemi. Integrisana kola i mikroprocesori: računarska snaga na sve manjem prostoru.
+
+ - 1947. Konstruisan prvi tranzistor, osnovni element informatičke revolucije zasnovane na mikroprocesoru.
+ - 1954. Preduzeće Texas Instruments predstavlja silicijumski tranzistor, čime se otvara put snižavanju troškova proizvodnje.
+ - 1958. Jack Kilby iz Texas Instruments-a i Robert Noyce, istraživač u preduzeću „Fairchild Semiconductor“, nezavisno razvijaju prototipove integrisanih poluvodičkih krugova (IC).
+ - 1971. Razvijen Intel 4004 mikroprocesor, nazvan vizionarski „računar na jednom čipu“.
 
 18. Razlika između tradicionalnog programiranja i mašinskog učenja
 (Bilo na: Građevinarstvo B)
