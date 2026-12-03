@@ -498,13 +498,17 @@ function drawCircle(){const a=deg*PI/180,c=Math.cos(a),s=Math.sin(a),S=100,px=c*
   g+=`<circle r="${S}" fill="none" stroke="var(--fk-ink)" stroke-width="1.5"/>`;
   for(let k=0;k<24;k++){const t=k*15*PI/180,big=k%2===0;g+=`<circle cx="${Math.cos(t)*S}" cy="${-Math.sin(t)*S}" r="${big?2.4:1.4}" fill="var(--fk-ink2)"/>`}
   g+=txt(108,14,'1',{s:11,a:'start'})+txt(-112,14,'−1',{s:11,a:'end'})+txt(6,-104,'1',{s:11,a:'start'})+txt(6,114,'−1',{s:11,a:'start'});
-  if(show.tg){g+=line(S,-265,S,165,'var(--c-tg)',1,'2 4');if(Math.abs(c)>1e-6){const t=s/c,ty=Math.max(-262,Math.min(165,-t*S));g+=line(0,0,S,ty,'var(--c-tg)',1.2,'4 4')+line(S,0,S,ty,'var(--c-tg)',4);if(ty>-258&&ty<160)g+=`<circle cx="${S}" cy="${ty}" r="3.5" fill="var(--c-tg)"/>`+txt(S+6,ty-6,'tg',{c:'var(--c-tg)',a:'start',w:700})}}
-  if(show.ctg){g+=line(-165,-S,165,-S,'var(--c-ctg)',1,'2 4');if(Math.abs(s)>1e-6){const k=c/s,kx=clip(k*S);g+=line(0,0,kx,-S,'var(--c-ctg)',1.2,'4 4')+line(0,-S,kx,-S,'var(--c-ctg)',4);if(Math.abs(kx)<160)g+=`<circle cx="${kx}" cy="${-S}" r="3.5" fill="var(--c-ctg)"/>`+txt(kx,-S-8,'ctg',{c:'var(--c-ctg)',w:700})}}
+  const f2=v=>(Math.abs(v)<.005?0:v).toFixed(2).replace('.',',');
+  if((show.sin||show.cos)&&Math.abs(s)>1e-6&&Math.abs(c)>1e-6)g+=`<polygon points="0,0 ${px},0 ${px},${py}" fill="var(--c-cos)" fill-opacity=".10"/>`;
+  if(show.ctg&&Math.abs(s)>1e-6){const kx=clip(c/s*S);g+=`<polygon points="0,0 0,${-S} ${kx},${-S}" fill="var(--c-ctg)" fill-opacity=".14"/>`}
+  if(show.tg&&Math.abs(c)>1e-6){const ty=Math.max(-262,Math.min(165,-s/c*S));g+=`<polygon points="0,0 ${S},0 ${S},${ty}" fill="var(--c-tg)" fill-opacity=".12"/>`}
+  if(show.tg){g+=line(S,-265,S,165,'var(--c-tg)',1,'2 4');if(Math.abs(c)>1e-6){const t=s/c,ty=Math.max(-262,Math.min(165,-t*S));g+=line(0,0,S,ty,'var(--c-tg)',1.2,'4 4')+line(S,0,S,ty,'var(--c-tg)',4);if(ty>-258&&ty<160)g+=`<circle cx="${S}" cy="${ty}" r="3.5" fill="var(--c-tg)"/>`+txt(S+6,ty-6,'tg = '+f2(t),{c:'var(--c-tg)',a:'start',w:700})}}
+  if(show.ctg){g+=line(-165,-S,165,-S,'var(--c-ctg)',1,'2 4');if(Math.abs(s)>1e-6){const k=c/s,kx=clip(k*S);g+=line(0,0,kx,-S,'var(--c-ctg)',1.2,'4 4')+line(0,-S,kx,-S,'var(--c-ctg)',4);if(Math.abs(kx)<160)g+=`<circle cx="${kx}" cy="${-S}" r="3.5" fill="var(--c-ctg)"/>`+txt(kx+(k>=0?6:-6),-S-8,'ctg = '+f2(k),{c:'var(--c-ctg)',w:700,a:k>=0?'start':'end'})}}
   if(deg>0){const r=26,large=deg>180?1:0;g+=`<path d="M${r} 0 A${r} ${r} 0 ${large} 0 ${Math.cos(a)*r} ${-Math.sin(a)*r}" fill="none" stroke="var(--fk-ink)" stroke-width="1.5"/>`;
     const m=a/2;g+=txt(Math.cos(m)*40,-Math.sin(m)*40+4,'α',{s:14,c:'var(--fk-ink)'})}
   g+=line(0,0,px,py,'var(--fk-ink)',2);
-  if(show.cos)g+=line(0,0,px,0,'var(--c-cos)',5)+txt(px/2,s>=0?16:-8,'cos',{c:'var(--c-cos)',w:700});
-  if(show.sin)g+=line(px,0,px,py,'var(--c-sin)',5)+txt(px+(c>=0?8:-8),py/2+4,'sin',{c:'var(--c-sin)',w:700,a:c>=0?'start':'end'});
+  if(show.cos)g+=line(0,0,px,0,'var(--c-cos)',5)+txt(px/2,s>=0?16:-8,'cos = '+f2(c),{c:'var(--c-cos)',w:700});
+  if(show.sin)g+=line(px,0,px,py,'var(--c-sin)',5)+txt(px+(c>=0?8:-8),py/2+4,'sin = '+f2(s),{c:'var(--c-sin)',w:700,a:c>=0?'start':'end'});
   g+=`<circle cx="${px}" cy="${py}" r="8" fill="var(--fk-paper)" stroke="var(--fk-ink)" stroke-width="2.5"/>`;
   const lx=px+(c>=0?12:-12),ly=py+(s>=0?-12:20);g+=txt(lx,ly,'P',{s:15,c:'var(--fk-ink)',w:700,a:c>=0?'start':'end'});
   g+='</g>';$('#circle').innerHTML=g}
@@ -523,7 +527,7 @@ function drawGraph(){const X=x=>GX0+x*GKX,Y=y=>GY0-y*GKY;let g='';
   if(show.sin)g+=line(GX0,Y(Math.sin(a)),xa,Y(Math.sin(a)),'var(--c-sin)',1,'3 3')+line(xa,GY0,xa,Y(Math.sin(a)),'var(--c-sin)',4);
   ['cos','sin','tg','ctg'].forEach(f=>{if(!show[f])return;const y=num(f,deg);if(isFinite(y)&&Math.abs(y)<1.62)g+=`<circle cx="${xa}" cy="${Y(y)}" r="5" fill="${COL[f]}" stroke="var(--fk-paper)" stroke-width="1.5"/>`});
   g+=txt(xa,22,'α',{s:13,c:'var(--fk-ink)'});$('#graph').innerHTML=g}
-const ROLE={sin:'y-koordinata tačke P (visina)',cos:'x-koordinata tačke P',tg:'y/x — odsječak na tangenti x = 1',ctg:'x/y — odsječak na pravoj y = 1'};
+const ROLE={sin:'y-koordinata tačke P (visina)',cos:'x-koordinata tačke P',tg:'y/x — odsječak na tangenti x = 1',ctg:'cos/sin — x gdje prava OP siječe pravu y = 1'};
 function drawInfo(){const sp=isSp(deg),di=Math.round(deg);
   T($('#angleOut'),'\\alpha='+degTex(sp?di:deg)+'='+(sp?piTex(di):ftex(deg*PI/180))+'\\ \\text{rad}');
   const q=quad(deg);$('#quadOut').textContent=q?QN[q]+' kvadrant':'ugao na osi';
@@ -536,6 +540,9 @@ function drawInfo(){const sp=isSp(deg),di=Math.round(deg);
     const bt=sp?degTex(Math.round(r.b)):degTex(r.b);
     w=`<b>Zašto ovi znakovi?</b> U ${QN[r.q]} kvadrantu je x ${sg[1]==='+'?'&gt;':'&lt;'} 0 i y ${sg[0]==='+'?'&gt;':'&lt;'} 0, pa je sin ${sg[0]==='+'?'pozitivan':'negativan'}, cos ${sg[1]==='+'?'pozitivan':'negativan'}, a tg i ctg ${sg[2]==='+'?'pozitivni':'negativni'}. `+
       (r.q>1?`Po apsolutnoj vrijednosti su isti kao za referentni ugao \\(\\beta=${bt}\\) u I kvadrantu (ugao između OP i x-ose): \\(\\sin\\alpha=${sg[0]==='+'?'':'-'}\\sin\\beta\\), \\(\\cos\\alpha=${sg[1]==='+'?'':'-'}\\cos\\beta\\).`:`U I kvadrantu su sve funkcije pozitivne, kao u pravouglom trouglu sa hipotenuzom OP = 1.`)}
+  if(show.ctg&&r.q){const s2=Math.sin(deg*PI/180),c2=Math.cos(deg*PI/180),kc=c2/s2;
+    w+=`<br><br><b>Kako se čita ctg?</b> \\(\\operatorname{ctg}\\alpha=\\frac{\\cos\\alpha}{\\sin\\alpha}\\). Produži OP do prave \\(y=1\\): narandžasti trougao (visina 1) je sličan plavom trouglu (visina \\(\\sin\\alpha\\)), pa je njegova vodoravna stranica \\(\\frac{\\cos\\alpha}{\\sin\\alpha}\\). Zato je ctg isto x-vrijednost kao cos, ali na pravoj \\(y=1\\), a ne na krugu.`;
+    if(show.cos&&Math.abs(kc-c2)<0.06&&Math.abs(c2)>0.01)w+=` <span class="tag">pažnja</span> Ovdje su cos i ctg skoro jednaki (\\(${ftex(c2)}\\) i \\(${ftex(kc)}\\)), ali nisu isti: \\(\\sin\\alpha=${ftex(s2)}\\approx1\\), pa dijeljenje sa njim malo mijenja cos. Za 45° je razlika jasna: \\(\\cos45^\\circ\\approx0{,}71\\), a \\(\\operatorname{ctg}45^\\circ=1\\).`}
   $('#whyOut').innerHTML=w;render($('#whyOut'));
   const s=Math.sin(deg*PI/180),c=Math.cos(deg*PI/180);
   $('#checkOut').innerHTML=`<b>Provjera identiteta:</b> \\(\\sin^2\\alpha+\\cos^2\\alpha=(${ftex(s)})^2+(${ftex(c)})^2=${ftex(s*s+c*c)}\\). Uvijek 1, jer je P na krugu poluprečnika 1 (Pitagora).`;render($('#checkOut'))}
