@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trigonometrija</title>
+<meta name="description" content="Interaktivno razumijevanje trigonometrije: jedinični krug, grafici sin, cos, tg, ctg, svođenje na prvi kvadrant, transformacije grafika, sve formule i vježba.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{--c-sin:var(--fk-f);--c-cos:var(--fk-h);--c-tg:var(--fk-p);--c-ctg:var(--fk-n)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--fk-bg);color:var(--fk-ink);font:16px/1.5 var(--fk-body)}
+.wrap{max-width:var(--fk-w);margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--fk-paper);border:1px solid var(--fk-rule);border-radius:4px;padding:16px;margin-bottom:14px}
+.card h2{font:700 22px/1.2 var(--fk-head);margin:0 0 10px}
+.card h3{font:700 18px/1.25 var(--fk-head);margin:16px 0 6px}
+.card h3:first-child{margin-top:0}
+.lbl{font:600 13px/1.3 var(--fk-head);letter-spacing:.09em;text-transform:uppercase;color:var(--fk-ink2);margin:0 0 6px}
+.mute{color:var(--fk-ink2)}
+.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:var(--fk-ink);color:var(--fk-paper);border:1.5px solid var(--fk-ink);border-radius:4px;font:600 16px var(--fk-body);padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fk-ink)}
+.btn.sm{font-size:14px;padding:5px 11px}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:2px solid var(--fk-blue);outline-offset:2px}
+.chip{border:1px dashed var(--fk-ink2);background:transparent;color:var(--fk-ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--fk-ink)}
+.chip.on{border-style:solid;border-color:var(--fk-ink);background:var(--fk-chip);font-weight:600}
+.fchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--fk-rule);border-radius:4px;padding:4px 10px;cursor:pointer;user-select:none;font-weight:600;background:var(--fk-paper)}
+.fchip input{accent-color:currentColor;margin:0}
+.fchip.sin{color:var(--c-sin)}.fchip.cos{color:var(--c-cos)}.fchip.tg{color:var(--c-tg)}.fchip.ctg{color:var(--c-ctg)}
+input[type=text]{font:17px var(--fk-body);color:var(--fk-ink);background:var(--fk-bg);border:1.5px solid var(--fk-ink2);border-radius:4px;padding:8px 12px;min-width:0}
+input[type=text]:focus-visible{outline:2px solid var(--fk-blue);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--fk-ink)}
+.figs{display:grid;grid-template-columns:minmax(0,340fr) minmax(0,430fr);gap:14px;margin-top:14px}
+@media (max-width:720px){.figs{grid-template-columns:minmax(0,1fr)}}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-weight:600;font-size:15px;min-height:36px}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{flex:none;width:46px;height:26px;border-radius:13px;background:var(--fk-rule);position:relative;transition:background .2s;border:1.5px solid var(--fk-ink2)}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--fk-paper);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .2s}
+.toggle input:checked+.sw{background:var(--fk-ok);border-color:var(--fk-ok)}
+.toggle input:checked+.sw:after{left:22px}
+.toggle input:focus-visible+.sw{outline:2px solid var(--fk-blue);outline-offset:2px}
+.toggle .st{font:700 12px var(--fk-head);letter-spacing:.08em;text-transform:uppercase;color:var(--fk-ink2);min-width:4.5em}
+.toggle input:checked~.st{color:var(--fk-ok)}
+@media (prefers-reduced-motion:reduce){.sw,.sw:after{transition:none}}
+.readout{position:absolute;top:8px;left:8px;pointer-events:none;background:var(--fk-paper);border:1px solid var(--fk-rule);border-radius:4px;padding:6px 10px;font-size:14px;line-height:1.55;max-width:calc(100% - 16px)}
+.readout div{white-space:nowrap}
+.readout .a{font-weight:700;border-bottom:1px solid var(--fk-rule);padding-bottom:3px;margin-bottom:3px}
+.fig{position:relative;background:var(--fk-bg);border:1px solid var(--fk-rule);border-radius:4px;padding:6px}
+.fig svg{display:block;width:100%;height:auto;touch-action:none;cursor:pointer;font-family:var(--fk-body)}
+.figcap{font-size:13px;color:var(--fk-ink2);padding:4px 4px 0}
+.big{font:400 22px/1.3 var(--fk-math)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--fk-rule);padding:7px 8px;text-align:left;vertical-align:middle}
+th{font:600 13px var(--fk-head);letter-spacing:.06em;text-transform:uppercase;color:var(--fk-ink2)}
+.tbl{overflow-x:auto}
+.fn{font-weight:700}.fn.sin{color:var(--c-sin)}.fn.cos{color:var(--c-cos)}.fn.tg{color:var(--c-tg)}.fn.ctg{color:var(--c-ctg)}
+.why{background:var(--fk-chip);border-left:3px solid var(--fk-blue);padding:9px 12px;border-radius:4px;font-size:15px;margin-top:10px}
+.why b{color:var(--fk-blue)}
+.hint{background:var(--fk-warn-bg);border-left:3px solid var(--fk-warn);padding:9px 12px;border-radius:4px;font-size:15px;margin-top:10px}
+.hint b{color:var(--fk-warn)}
+.mistake{background:var(--fk-err-bg);border-left:3px solid var(--fk-err);padding:8px 12px;border-radius:4px;margin:8px 0;font-size:15px}
+.ok-box{border:1.5px solid var(--fk-ink);background:var(--fk-paper);border-radius:3px;padding:12px 14px;margin-top:12px;overflow-x:auto}
+.step{border:1px solid var(--fk-rule);border-radius:4px;padding:12px 14px;margin-top:10px;background:var(--fk-paper)}
+.step h3{font:700 18px/1.25 var(--fk-head);margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.step .n{border:1.5px solid var(--fk-ink);border-radius:50%;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
+.steps-body{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.form{border:1px solid var(--fk-rule);border-radius:4px;padding:10px 12px;background:var(--fk-bg);overflow-x:auto}
+.form .t{text-align:center;margin-bottom:4px}
+.form p{margin:4px 0;font-size:14px;color:var(--fk-ink2)}
+details{margin-top:8px}
+details summary{cursor:pointer;color:var(--fk-blue);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.toc a{text-decoration:none}
+.err{color:var(--fk-err);font-weight:600;margin-top:8px}
+/* vježba */
+.score{display:flex;gap:18px;flex-wrap:wrap;font:600 15px var(--fk-head);letter-spacing:.04em;color:var(--fk-ink2);text-transform:uppercase}
+.score b{color:var(--fk-ink);font-size:20px}
+.q{font-size:18px;margin:14px 0 12px;overflow-x:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{background:var(--fk-paper);border:1.5px solid var(--fk-rule);border-radius:4px;padding:12px 10px;font:inherit;font-size:18px;color:var(--fk-ink);cursor:pointer;min-height:58px;overflow-x:auto}
+.opt:hover:not(:disabled){border-color:var(--fk-ink)}
+.opt.ok{border-color:var(--fk-ok);background:var(--fk-ok-bg)}
+.opt.bad{border-color:var(--fk-err);background:var(--fk-err-bg)}
+.opt:disabled{cursor:default}
+.fb{font-weight:700;margin-top:12px}.fb.ok{color:var(--fk-ok)}.fb.bad{color:var(--fk-err)}
+.katex{font-size:1.08em}
+</style>
+<!--fk-dizajn:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style id="fk-dizajn">/* Zajednički dizajn svih aplikacija (izvor: djuk400.github.io/dizajn) */
+:root{--fk-bg:#e9edeb;--fk-paper:#fbfcfa;--fk-ink:#16202a;--fk-ink2:#4b5761;--fk-rule:#c8d1ce;--fk-chip:#eef2f0;--fk-grid:#e4eae7;--fk-grid5:#ccd7d3;--fk-blue:#1c5aa8;--fk-blue-bg:#e6eef8;--fk-red:#b33a28;--fk-ok:#1f6e44;--fk-ok-bg:#e6f2ea;--fk-warn:#8a5a00;--fk-warn-bg:#fbf1dc;--fk-err:#a8261c;--fk-err-bg:#fbecea;--fk-h:#1d5fae;--fk-f:#bb3a2b;--fk-p:#1f774a;--fk-n:#b86e00;--fk-o:#7a40b8;
+  --fk-head:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --fk-body:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --fk-math:"STIX Two Text","Times New Roman",Times,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fk-bg:#0e1215;--fk-paper:#151a1e;--fk-ink:#e2e7e5;--fk-ink2:#a1acb1;--fk-rule:#2b353a;--fk-chip:#1c2327;--fk-grid:#1b2226;--fk-grid5:#263035;--fk-blue:#7cb0f2;--fk-blue-bg:#172333;--fk-red:#f2907b;--fk-ok:#6fcf98;--fk-ok-bg:#15291e;--fk-warn:#f0b75a;--fk-warn-bg:#2e2412;--fk-err:#ff8f80;--fk-err-bg:#2c1714;--fk-h:#72aaf1;--fk-f:#f08574;--fk-p:#63c590;--fk-n:#f0b04f;--fk-o:#c39bf2;color-scheme:dark}}
+:root[data-theme="dark"]{--fk-bg:#0e1215;--fk-paper:#151a1e;--fk-ink:#e2e7e5;--fk-ink2:#a1acb1;--fk-rule:#2b353a;--fk-chip:#1c2327;--fk-grid:#1b2226;--fk-grid5:#263035;--fk-blue:#7cb0f2;--fk-blue-bg:#172333;--fk-red:#f2907b;--fk-ok:#6fcf98;--fk-ok-bg:#15291e;--fk-warn:#f0b75a;--fk-warn-bg:#2e2412;--fk-err:#ff8f80;--fk-err-bg:#2c1714;--fk-h:#72aaf1;--fk-f:#f08574;--fk-p:#63c590;--fk-n:#f0b04f;--fk-o:#c39bf2;color-scheme:dark}
+/* gornja traka: povratak na sve aplikacije + tema */
+.fk-bar{box-sizing:border-box;max-width:var(--fk-w,1080px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  font:600 13px/1.2 var(--fk-head);letter-spacing:.07em;text-transform:uppercase}
+.fk-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0}
+.fk-crumbs a{color:var(--fk-ink2);text-decoration:none;padding:6px 0}
+.fk-crumbs a:hover{color:var(--fk-ink);text-decoration:underline;text-underline-offset:3px}
+.fk-crumbs span{color:var(--fk-rule)}
+.fk-bar button{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--fk-ink2);background:transparent;
+  border:1px solid var(--fk-rule);border-radius:4px;padding:5px 10px;min-height:32px;cursor:pointer}
+.fk-bar button:hover{color:var(--fk-ink);border-color:var(--fk-ink2)}
+.fk-bar a:focus-visible,.fk-bar button:focus-visible{outline:2px solid var(--fk-blue);outline-offset:2px}
+/* zaglavlje */
+:root body .fk-eyebrow{font:600 13px/1.3 var(--fk-head);letter-spacing:.09em;text-transform:uppercase;color:var(--fk-ink2);margin:0 0 4px}
+:root body .fk-h1{font-family:var(--fk-head);font-weight:700;font-size:clamp(28px,7vw,42px);line-height:1.05;letter-spacing:0;margin:0 0 8px;color:var(--fk-ink);text-wrap:balance}
+:root body .fk-lede{display:block;margin:0 0 18px;max-width:64ch;color:var(--fk-ink2);font:400 16px/1.5 var(--fk-body)}
+/* tabovi kao kartoteka */
+:root body .fk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:inset 0 -1.5px 0 var(--fk-ink)}
+:root body .fk-tabs>button,:root body .fk-tabs>a{flex:0 0 auto;font:600 16px/1.3 var(--fk-head);letter-spacing:.02em;color:var(--fk-ink2);background:transparent;
+  padding:8px 12px 8px;border:1.5px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;cursor:pointer;white-space:nowrap;text-decoration:none}
+:root body .fk-tabs>button:hover{color:var(--fk-ink);border-color:transparent}
+:root body .fk-tabs>.on,:root body .fk-tabs>[aria-selected="true"]{color:var(--fk-ink);background:var(--fk-paper);border-color:var(--fk-ink);font-weight:600}
+:root{--fk-w:1080px}
+</style>
+<script>(function(){var r=document.documentElement,k='fk-theme';try{var t=localStorage.getItem(k);if(t)r.dataset.theme=t}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fk-theme');if(!b)return;var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}});})();</script>
+<!--fk-dizajn:end-->
+</head>
+<body>
+<!--fk-bar:start--><nav class="fk-bar" aria-label="Navigacija"><div class="fk-crumbs"><a href="https://djuk400.github.io/">← Sve aplikacije</a></div><button type="button" id="fk-theme" aria-label="Svijetla ili tamna tema"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z" fill="currentColor"/></svg>Tema</button></nav><!--fk-bar:end-->
+<div class="wrap">
+<header class="fk-head">
+  <p class="fk-eyebrow">Matematika · trigonometrija</p>
+  <h1 class="fk-h1">Trigonometrija</h1>
+  <p class="fk-lede">Pomjeraj tačku po jediničnom krugu i gledaj kako nastaju sin, cos, tg i ctg i njihovi grafici. Uz to: svođenje na prvi kvadrant, transformacije grafika, sve formule i vježba.</p>
+  <nav class="fk-tabs" role="tablist">
+    <button class="on" data-tab="krug" role="tab">Jedinični krug</button>
+    <button data-tab="svodjenje" role="tab">Svođenje i tablica</button>
+    <button data-tab="trans" role="tab">Transformacije grafika</button>
+    <button data-tab="formule" role="tab">Formule</button>
+    <button data-tab="vjezba" role="tab">Vježba</button>
+  </nav>
+</header>
+
+<!-- ================= JEDINIČNI KRUG ================= -->
+<section class="tab on" id="t-krug">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <label class="fchip sin"><input type="checkbox" data-f="sin" checked>sin</label>
+        <label class="fchip cos"><input type="checkbox" data-f="cos" checked>cos</label>
+        <label class="fchip tg"><input type="checkbox" data-f="tg">tg</label>
+        <label class="fchip ctg"><input type="checkbox" data-f="ctg">ctg</label>
+      </div>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="snap" checked><span class="sw" aria-hidden="true"></span><span>Posebni uglovi (korak 15°)</span></label>
+        <button class="btn sm" id="play">▶ Okreći</button>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <input type="range" id="degRange" min="0" max="360" step="15" value="30" aria-label="Ugao u stepenima">
+    </div>
+    <div class="figs">
+      <div class="fig">
+        <svg id="circle" viewBox="-170 -270 340 440" aria-label="Jedinični krug"></svg>
+        <div class="readout" id="readout" aria-live="polite"></div>
+        <div class="figcap">Povuci tačku P po krugu (ili klikni bilo gdje).</div>
+      </div>
+      <div class="fig">
+        <svg id="graph" viewBox="0 0 430 340" aria-label="Grafici funkcija"></svg>
+        <div class="figcap">Isti ugao na x-osi grafika. Visina crvene tačke = dužina crvene duži na krugu.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:baseline">
+      <div class="big" id="angleOut"></div>
+      <div class="mute" id="quadOut"></div>
+    </div>
+    <div class="tbl" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Funkcija</th><th>Tačno</th><th>Približno</th><th>Šta je to na krugu</th></tr></thead>
+        <tbody id="valTable"></tbody>
+      </table>
+    </div>
+    <div class="why" id="whyOut"></div>
+    <div class="hint" id="checkOut"></div>
+  </div>
+</section>
+
+<!-- ================= SVOĐENJE ================= -->
+<section class="tab" id="t-svodjenje">
+  <div class="card">
+    <h2>Svođenje na prvi kvadrant</h2>
+    <p class="mute" style="margin-top:0">Upiši ugao u stepenima (<code>210</code>, <code>-135</code>, <code>1110</code>) ili u radijanima (<code>7pi/6</code>, <code>-3π/4</code>, <code>11pi/3</code>, <code>2.5rad</code>).</p>
+    <div class="row">
+      <input type="text" id="redIn" value="7pi/6" style="flex:1;min-width:180px" aria-label="Ugao">
+      <button class="btn" id="redGo">Svedi</button>
+    </div>
+    <div class="row" style="margin-top:10px" id="redPresets"></div>
+    <div id="redOut"></div>
+  </div>
+  <div class="card">
+    <h2>Tablica osnovnih vrijednosti</h2>
+    <div class="tbl"><table id="baseTable"></table></div>
+    <div class="hint"><b>Trik za pamćenje.</b> Za uglove 0°, 30°, 45°, 60°, 90° sinus je redom \(\frac{\sqrt0}{2},\ \frac{\sqrt1}{2},\ \frac{\sqrt2}{2},\ \frac{\sqrt3}{2},\ \frac{\sqrt4}{2}\). Kosinus je isti niz unazad. Tangens je sinus podijeljen kosinusom.</div>
+    <div class="why"><b>Zašto baš te vrijednosti?</b> Kod 45° je trougao jednakokraki pravougli, pa su katete jednake: \(x=y\) i \(x^2+y^2=1\), dakle \(x=y=\frac{\sqrt2}{2}\). Kod 30° i 60° je to polovina jednakostraničnog trougla stranice 1: kraća kateta je \(\frac12\), duža \(\frac{\sqrt3}{2}\).</div>
+  </div>
+</section>
+
+<!-- ================= TRANSFORMACIJE ================= -->
+<section class="tab" id="t-trans">
+  <div class="card">
+    <h2>\(y = A\cdot f(Bx + C) + D\)</h2>
+    <div class="row" style="margin-bottom:10px">
+      <button class="chip on" data-tf="sin">sin</button>
+      <button class="chip" data-tf="cos">cos</button>
+      <span class="mute small" style="margin-left:6px">Primjeri:</span>
+      <span class="row" id="trPresets"></span>
+    </div>
+    <div class="two">
+      <div><div class="lbl">A — amplituda: <span id="vA"></span></div><input type="range" id="sA" min="-3" max="3" step="0.5" value="1"></div>
+      <div><div class="lbl">B — sabijanje po x: <span id="vB"></span></div><input type="range" id="sB" min="0.5" max="4" step="0.5" value="1"></div>
+      <div><div class="lbl">C — fazni pomak: <span id="vC"></span></div><input type="range" id="sC" min="-12" max="12" step="1" value="0"></div>
+      <div><div class="lbl">D — vertikalni pomak: <span id="vD"></span></div><input type="range" id="sD" min="-2" max="2" step="0.5" value="0"></div>
+    </div>
+    <div class="ok-box big" id="trEq" style="text-align:center"></div>
+    <div class="fig" style="margin-top:12px">
+      <svg id="trGraph" viewBox="0 0 560 340" aria-label="Grafik transformacije"></svg>
+      <div class="figcap">Isprekidano: osnovna funkcija. Puna linija: transformisana. Debela duž na pravoj y = D je jedan period.</div>
+    </div>
+    <div id="trInfo"></div>
+  </div>
+</section>
+
+<!-- ================= FORMULE ================= -->
+<section class="tab" id="t-formule">
+  <div class="card">
+    <div class="toc" id="toc">
+      <a class="chip" href="#f-def">Definicije</a><a class="chip" href="#f-rad">Radijani</a><a class="chip" href="#f-id">Osnovni identiteti</a>
+      <a class="chip" href="#f-par">Parnost i period</a><a class="chip" href="#f-svod">Formule svođenja</a><a class="chip" href="#f-adic">Adicione</a>
+      <a class="chip" href="#f-dvo">Dvostruki ugao</a><a class="chip" href="#f-pol">Polovina ugla</a><a class="chip" href="#f-zp">Zbir ↔ proizvod</a>
+      <a class="chip" href="#f-jed">Jednačine</a><a class="chip" href="#f-gre">Česte greške</a>
+    </div>
+
+    <h3 id="f-def">Definicije</h3>
+    <div class="two">
+      <div class="form"><div class="t">Pravougli trougao</div>
+        <p>\(\sin\alpha=\dfrac{\text{naspramna kateta}}{\text{hipotenuza}}\), \(\cos\alpha=\dfrac{\text{nalegla kateta}}{\text{hipotenuza}}\)</p>
+        <p>\(\operatorname{tg}\alpha=\dfrac{\text{naspramna}}{\text{nalegla}}\), \(\operatorname{ctg}\alpha=\dfrac{\text{nalegla}}{\text{naspramna}}\)</p>
+        <p>Radi samo za \(0<\alpha<90^\circ\).</p></div>
+      <div class="form"><div class="t">Jedinični krug (važi za svaki ugao)</div>
+        <p>Tačka \(P\) na krugu poluprečnika 1 pod uglom \(\alpha\) ima koordinate \(P(\cos\alpha,\ \sin\alpha)\).</p>
+        <p>\(\operatorname{tg}\alpha=\dfrac{y}{x}=\dfrac{\sin\alpha}{\cos\alpha}\), \(\operatorname{ctg}\alpha=\dfrac{x}{y}=\dfrac{\cos\alpha}{\sin\alpha}\)</p>
+        <p>Uglovi se mjere od pozitivnog dijela x-ose, suprotno kretanju kazaljke na satu.</p></div>
+    </div>
+
+    <h3 id="f-rad">Stepeni i radijani</h3>
+    <p>\(180^\circ=\pi\) rad, pa je \(\ \alpha_{\text{rad}}=\alpha^\circ\cdot\dfrac{\pi}{180^\circ}\ \) i \(\ \alpha^\circ=\alpha_{\text{rad}}\cdot\dfrac{180^\circ}{\pi}\).</p>
+    <div class="why"><b>Zašto?</b> Radijan je dužina luka na jediničnom krugu. Cijeli krug ima obim \(2\pi\cdot1=2\pi\), a to je \(360^\circ\). Zato je \(1\text{ rad}\approx57{,}3^\circ\).</div>
+
+    <h3 id="f-id">Osnovni identiteti</h3>
+    <div class="forms">
+      <div class="form"><div class="t">\(\sin^2\alpha+\cos^2\alpha=1\)</div><p>Pitagorina teorema za tačku \(P(x,y)\) na krugu: \(x^2+y^2=1\).</p></div>
+      <div class="form"><div class="t">\(\operatorname{tg}\alpha\cdot\operatorname{ctg}\alpha=1\)</div><p>Jer je \(\frac{y}{x}\cdot\frac{x}{y}=1\), kad je \(x,y\neq0\).</p></div>
+      <div class="form"><div class="t">\(1+\operatorname{tg}^2\alpha=\dfrac{1}{\cos^2\alpha}\)</div><p>Osnovni identitet podijeljen sa \(\cos^2\alpha\).</p></div>
+      <div class="form"><div class="t">\(1+\operatorname{ctg}^2\alpha=\dfrac{1}{\sin^2\alpha}\)</div><p>Osnovni identitet podijeljen sa \(\sin^2\alpha\).</p></div>
+    </div>
+
+    <h3 id="f-par">Parnost i periodičnost</h3>
+    <div class="forms">
+      <div class="form"><div class="t">\(\sin(-x)=-\sin x\)</div><p>Neparna: odraz preko x-ose mijenja znak y-koordinate.</p></div>
+      <div class="form"><div class="t">\(\cos(-x)=\cos x\)</div><p>Parna: x-koordinata ostaje ista.</p></div>
+      <div class="form"><div class="t">\(\operatorname{tg}(-x)=-\operatorname{tg}x,\ \operatorname{ctg}(-x)=-\operatorname{ctg}x\)</div><p>Neparne (količnik neparne i parne).</p></div>
+      <div class="form"><div class="t">\(\sin(x+2k\pi)=\sin x\), \(\cos(x+2k\pi)=\cos x\)</div><p>Pun krug vraća tačku na isto mjesto. Osnovni period \(2\pi\).</p></div>
+      <div class="form"><div class="t">\(\operatorname{tg}(x+k\pi)=\operatorname{tg}x\)</div><p>Pola kruga mijenja znak i x i y, količnik ostaje isti. Period \(\pi\) (isto za ctg).</p></div>
+    </div>
+
+    <h3 id="f-svod">Formule svođenja</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>ugao</th><th>sin</th><th>cos</th><th>tg</th></tr></thead>
+      <tbody>
+        <tr><td>\(\frac{\pi}{2}-x\)</td><td>\(\cos x\)</td><td>\(\sin x\)</td><td>\(\operatorname{ctg}x\)</td></tr>
+        <tr><td>\(\frac{\pi}{2}+x\)</td><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(-\operatorname{ctg}x\)</td></tr>
+        <tr><td>\(\pi-x\)</td><td>\(\sin x\)</td><td>\(-\cos x\)</td><td>\(-\operatorname{tg}x\)</td></tr>
+        <tr><td>\(\pi+x\)</td><td>\(-\sin x\)</td><td>\(-\cos x\)</td><td>\(\operatorname{tg}x\)</td></tr>
+        <tr><td>\(2\pi-x\)</td><td>\(-\sin x\)</td><td>\(\cos x\)</td><td>\(-\operatorname{tg}x\)</td></tr>
+      </tbody></table></div>
+    <div class="hint"><b>Pravilo bez učenja napamet.</b> Kod \(\pi\pm x\) i \(2\pi\pm x\) funkcija ostaje ista. Kod \(\frac{\pi}{2}\pm x\) i \(\frac{3\pi}{2}\pm x\) prelazi u kofunkciju (sin↔cos, tg↔ctg). Znak odredi tako što zamisliš da je \(x\) mali oštar ugao i pogledaš u kom je kvadrantu polazni ugao.</div>
+
+    <h3 id="f-adic">Adicione formule</h3>
+    <div class="forms">
+      <div class="form"><div class="t">\(\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y\)</div></div>
+      <div class="form"><div class="t">\(\cos(x\pm y)=\cos x\cos y\mp\sin x\sin y\)</div><p>Pazi: kod kosinusa je znak suprotan.</p></div>
+      <div class="form"><div class="t">\(\operatorname{tg}(x\pm y)=\dfrac{\operatorname{tg}x\pm\operatorname{tg}y}{1\mp\operatorname{tg}x\operatorname{tg}y}\)</div></div>
+    </div>
+    <details><summary>Primjer: tačna vrijednost sin 75°</summary>
+      <p>\(\sin75^\circ=\sin(45^\circ+30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6+\sqrt2}{4}\approx0{,}9659\).</p></details>
+
+    <h3 id="f-dvo">Dvostruki ugao</h3>
+    <div class="forms">
+      <div class="form"><div class="t">\(\sin2x=2\sin x\cos x\)</div><p>Adiciona formula za \(y=x\).</p></div>
+      <div class="form"><div class="t">\(\cos2x=\cos^2x-\sin^2x\)</div><p>\(=2\cos^2x-1=1-2\sin^2x\)</p></div>
+      <div class="form"><div class="t">\(\operatorname{tg}2x=\dfrac{2\operatorname{tg}x}{1-\operatorname{tg}^2x}\)</div></div>
+    </div>
+
+    <h3 id="f-pol">Polovina ugla i snižavanje stepena</h3>
+    <div class="forms">
+      <div class="form"><div class="t">\(\sin^2x=\dfrac{1-\cos2x}{2}\)</div><p>Iz \(\cos2x=1-2\sin^2x\).</p></div>
+      <div class="form"><div class="t">\(\cos^2x=\dfrac{1+\cos2x}{2}\)</div><p>Iz \(\cos2x=2\cos^2x-1\).</p></div>
+      <div class="form"><div class="t">\(\left|\sin\frac{x}{2}\right|=\sqrt{\dfrac{1-\cos x}{2}}\)</div><p>Znak biraš prema kvadrantu ugla \(\frac x2\).</p></div>
+      <div class="form"><div class="t">\(\left|\cos\frac{x}{2}\right|=\sqrt{\dfrac{1+\cos x}{2}}\)</div></div>
+    </div>
+
+    <h3 id="f-zp">Zbir u proizvod i proizvod u zbir</h3>
+    <div class="forms">
+      <div class="form"><div class="t">\(\sin x+\sin y=2\sin\frac{x+y}{2}\cos\frac{x-y}{2}\)</div></div>
+      <div class="form"><div class="t">\(\sin x-\sin y=2\cos\frac{x+y}{2}\sin\frac{x-y}{2}\)</div></div>
+      <div class="form"><div class="t">\(\cos x+\cos y=2\cos\frac{x+y}{2}\cos\frac{x-y}{2}\)</div></div>
+      <div class="form"><div class="t">\(\cos x-\cos y=-2\sin\frac{x+y}{2}\sin\frac{x-y}{2}\)</div></div>
+      <div class="form"><div class="t">\(\sin x\cos y=\frac12[\sin(x+y)+\sin(x-y)]\)</div></div>
+      <div class="form"><div class="t">\(\cos x\cos y=\frac12[\cos(x+y)+\cos(x-y)]\)</div></div>
+      <div class="form"><div class="t">\(\sin x\sin y=\frac12[\cos(x-y)-\cos(x+y)]\)</div></div>
+    </div>
+
+    <h3 id="f-jed">Osnovne trigonometrijske jednačine</h3>
+    <div class="forms">
+      <div class="form"><div class="t">\(\sin x=a,\ |a|\le1\)</div><p>\(x=\arcsin a+2k\pi\ \) ili \(\ x=\pi-\arcsin a+2k\pi\)</p></div>
+      <div class="form"><div class="t">\(\cos x=a,\ |a|\le1\)</div><p>\(x=\pm\arccos a+2k\pi\)</p></div>
+      <div class="form"><div class="t">\(\operatorname{tg}x=a\)</div><p>\(x=\operatorname{arctg}a+k\pi\)</p></div>
+      <div class="form"><div class="t">\(\operatorname{ctg}x=a\)</div><p>\(x=\operatorname{arcctg}a+k\pi\)</p></div>
+    </div>
+    <div class="why"><b>Zašto dva rješenja za sinus?</b> Prava \(y=a\) siječe jedinični krug u dvije tačke, simetrične u odnosu na y-osu: uglovi \(\alpha\) i \(\pi-\alpha\). Kod kosinusa prava \(x=a\) daje tačke simetrične u odnosu na x-osu: \(\alpha\) i \(-\alpha\). Za arcus funkcije pogledaj <a href="/Rje-ava-a-inverznih-funkcija/">Rješavač inverznih funkcija</a>.</div>
+
+    <h3 id="f-gre">Česte greške</h3>
+    <div class="mistake">\(\sin(x+y)\neq\sin x+\sin y\). Primjer: \(\sin(30^\circ+60^\circ)=1\), a \(\frac12+\frac{\sqrt3}{2}\approx1{,}37\).</div>
+    <div class="mistake">\(\sin2x\neq2\sin x\). Tačno je \(\sin2x=2\sin x\cos x\).</div>
+    <div class="mistake">\(\sin^2x=(\sin x)^2\), a \(\sin x^2=\sin(x^2)\). To nije isto.</div>
+    <div class="mistake">\(\sin^{-1}x\) na kalkulatoru znači \(\arcsin x\), a ne \(\frac{1}{\sin x}\).</div>
+    <div class="mistake">Kalkulator u stepenima (DEG) daje pogrešne rezultate za zadatke u radijanima (RAD), i obrnuto.</div>
+    <div class="mistake">Kod \(\sin x=a\) zaboraviti drugo rješenje \(\pi-\arcsin a\), ili \(+2k\pi\).</div>
+  </div>
+</section>
+
+<!-- ================= VJEŽBA ================= -->
+<section class="tab" id="t-vjezba">
+  <div class="card">
+    <div class="row" id="qTypes" style="margin-bottom:12px"></div>
+    <div class="score"><span>Tačno <b id="sOk">0</b></span><span>Ukupno <b id="sAll">0</b></span><span>Niz <b id="sStreak">0</b></span></div>
+    <div class="q" id="qText"></div>
+    <div class="opts" id="qOpts"></div>
+    <div id="qFb"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="qNext">Sljedeće pitanje</button></div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PI=Math.PI;
+const mod=(a,m)=>((a%m)+m)%m;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function fmt(x){if(!isFinite(x))return '—';if(Math.abs(x)<5e-10)x=0;let s=x.toFixed(4).replace(/\.?0+$/,'');if(s==='-0')s='0';return s.replace('.',',')}
+const ftex=x=>fmt(x).replace(',','{,}');
+let KOUT=null;function kout(){if(KOUT)return KOUT;const w=document.createElement('span');w.className='katex';w.innerHTML='<span class="katex-mathml">x</span>';document.body.appendChild(w);
+  KOUT=getComputedStyle(w.firstChild).position==='absolute'?'htmlAndMathml':'mathml';w.remove();return KOUT}
+function render(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,output:kout()})}
+function T(el,tex){if(window.katex)katex.render(tex,el,{throwOnError:false,output:kout()});else el.textContent=tex}
+// razlomak puta pi
+function fracPi(n,d){if(n===0)return '0';const g=gcd(n,d);n/=g;d/=g;if(d<0){d=-d;n=-n}const s=n<0?'-':'';n=Math.abs(n);const num=n===1?'\\pi':n+'\\pi';return d===1?s+num:s+'\\frac{'+num+'}{'+d+'}'}
+const piTex=deg=>fracPi(Math.round(deg),180);
+function frac(n,d){if(n===0)return '0';const g=gcd(n,d);n/=g;d/=g;if(d<0){d=-d;n=-n}const s=n<0?'-':'';n=Math.abs(n);return d===1?s+n:s+'\\frac{'+n+'}{'+d+'}'}
+const degTex=d=>(Number.isInteger(d)?d:ftex(d))+'^\\circ';
+// tačne vrijednosti (uglovi djeljivi sa 15°)
+const SR={0:'0',15:'\\frac{\\sqrt6-\\sqrt2}{4}',30:'\\frac{1}{2}',45:'\\frac{\\sqrt2}{2}',60:'\\frac{\\sqrt3}{2}',75:'\\frac{\\sqrt6+\\sqrt2}{4}',90:'1'};
+const TR={0:'0',15:'2-\\sqrt3',30:'\\frac{\\sqrt3}{3}',45:'1',60:'\\sqrt3',75:'2+\\sqrt3'};
+function neg(t){if(t==='0')return '0';if(t[0]==='-')return t.slice(1).replace(/^\((.*)\)$/,'$1');if(/^[^\\].*[+-]/.test(t))return '-('+t+')';return '-'+t}
+function exSin(d){d=mod(d,360);const m=mod(d,180),r=m<=90?m:180-m;return d>180?neg(SR[r]):SR[r]}
+const exCos=d=>exSin(d+90);
+function exTg(d){const m=mod(d,180);if(m===90)return null;const r=m<90?m:180-m;return m>90?neg(TR[r]):TR[r]}
+function exCtg(d){return mod(d,180)===0?null:exTg(90-d)}
+const EX={sin:exSin,cos:exCos,tg:exTg,ctg:exCtg};
+const isSp=d=>Math.abs(d/15-Math.round(d/15))<1e-9;
+const FN={sin:'\\sin',cos:'\\cos',tg:'\\operatorname{tg}',ctg:'\\operatorname{ctg}'};
+function num(f,d){const a=d*PI/180,s=Math.sin(a),c=Math.cos(a);
+  if(f==='sin')return s;if(f==='cos')return c;
+  if(f==='tg')return Math.abs(c)<1e-12?NaN:s/c;return Math.abs(s)<1e-12?NaN:c/s}
+function val(f,d){ // {tex, exact}
+  if(isSp(d)){const t=EX[f](Math.round(d));return t===null?{tex:'\\text{nije definisan}',undef:true,exact:true}:{tex:t,exact:true}}
+  const v=num(f,d);return isFinite(v)?{tex:'\\approx '+ftex(v),exact:false}:{tex:'\\text{nije definisan}',undef:true}}
+const QN=['','I','II','III','IV'];
+function quad(d){d=mod(d,360);if(Math.abs(d%90)<1e-9)return 0;return 1+Math.floor(d/90)}
+function refInfo(d){d=mod(d,360);const q=quad(d);let b;
+  if(q===1)b=d;else if(q===2)b=180-d;else if(q===3)b=d-180;else if(q===4)b=360-d;else b=null;
+  return {d,q,b:b===null?null:Math.round(b*1e9)/1e9}}
+
+/* ---------- tabovi ---------- */
+$$('.fk-tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function showTab(t){$$('.fk-tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.tab===t);x.setAttribute('aria-selected',x.dataset.tab===t)});
+  $$('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));if(t==='trans')drawTrans();}
+
+/* ---------- jedinični krug ---------- */
+let deg=30,snap=true,anim=null;const show={sin:true,cos:true,tg:false,ctg:false};
+const COL={sin:'var(--c-sin)',cos:'var(--c-cos)',tg:'var(--c-tg)',ctg:'var(--c-ctg)'};
+$$('.fchip input').forEach(i=>i.addEventListener('change',()=>{show[i.dataset.f]=i.checked;draw()}));
+function setSnap(v){snap=v;$('#snap').checked=v;$('#degRange').step=v?15:1}
+$('#snap').addEventListener('change',e=>{setSnap(e.target.checked);setDeg(deg)});
+$('#play').addEventListener('click',()=>{if(anim){stopAnim()}else{$('#play').textContent='■ Stani';let last=null;
+  const st=t=>{if(last!==null)deg=mod(deg+(t-last)*0.03,360);last=t;deg=Math.round(deg*10)/10;draw();anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}});
+function stopAnim(){if(anim)cancelAnimationFrame(anim);anim=null;$('#play').textContent='▶ Okreći';setDeg(deg)}
+$('#degRange').addEventListener('input',e=>{if(anim)stopAnim();setDeg(+e.target.value)});
+function setDeg(v){v=mod(v,360);deg=snap?mod(Math.round(v/15)*15,360):Math.round(v*10)/10;if(deg>=360)deg=0;draw()}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function dragger(svg,fn){let on=false;svg.addEventListener('pointerdown',e=>{on=true;svg.setPointerCapture(e.pointerId);if(anim)stopAnim();fn(svgPt(svg,e))});
+  svg.addEventListener('pointermove',e=>{if(on)fn(svgPt(svg,e))});['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,()=>on=false))}
+dragger($('#circle'),p=>setDeg(Math.atan2(-p.y,p.x)*180/PI));
+const GX0=40,GKX=60,GY0=170,GKY=100;
+dragger($('#graph'),p=>setDeg(Math.max(0,Math.min(359.9,(p.x-GX0)/GKX*180/PI))));
+
+function line(x1,y1,x2,y2,st,w,dash){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${st}" stroke-width="${w||1}"${dash?` stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`}
+function txt(x,y,t,o){o=o||{};return `<text x="${x}" y="${y}" font-size="${o.s||12}" fill="${o.c||'var(--fk-ink2)'}" text-anchor="${o.a||'middle'}"${o.w?` font-weight="${o.w}"`:''}>${t}</text>`}
+const clip=v=>Math.max(-165,Math.min(165,v));
+function drawCircle(){const a=deg*PI/180,c=Math.cos(a),s=Math.sin(a),S=100,px=c*S,py=-s*S;let g='';
+  g+=`<defs><clipPath id="cc"><rect x="-168" y="-268" width="336" height="436"/></clipPath></defs><g clip-path="url(#cc)">`;
+  g+=txt(140,-118,'I',{s:15})+txt(-140,-118,'II',{s:15})+txt(-140,140,'III',{s:15})+txt(140,140,'IV',{s:15});
+  g+=line(-165,0,165,0,'var(--fk-ink2)',1)+line(0,-265,0,165,'var(--fk-ink2)',1);
+  g+=`<circle r="${S}" fill="none" stroke="var(--fk-ink)" stroke-width="1.5"/>`;
+  for(let k=0;k<24;k++){const t=k*15*PI/180,big=k%2===0;g+=`<circle cx="${Math.cos(t)*S}" cy="${-Math.sin(t)*S}" r="${big?2.4:1.4}" fill="var(--fk-ink2)"/>`}
+  g+=txt(108,14,'1',{s:11,a:'start'})+txt(-112,14,'−1',{s:11,a:'end'})+txt(6,-104,'1',{s:11,a:'start'})+txt(6,114,'−1',{s:11,a:'start'});
+  if(show.tg){g+=line(S,-265,S,165,'var(--c-tg)',1,'2 4');if(Math.abs(c)>1e-6){const t=s/c,ty=Math.max(-262,Math.min(165,-t*S));g+=line(0,0,S,ty,'var(--c-tg)',1.2,'4 4')+line(S,0,S,ty,'var(--c-tg)',4);if(ty>-258&&ty<160)g+=`<circle cx="${S}" cy="${ty}" r="3.5" fill="var(--c-tg)"/>`+txt(S+6,ty-6,'tg',{c:'var(--c-tg)',a:'start',w:700})}}
+  if(show.ctg){g+=line(-165,-S,165,-S,'var(--c-ctg)',1,'2 4');if(Math.abs(s)>1e-6){const k=c/s,kx=clip(k*S);g+=line(0,0,kx,-S,'var(--c-ctg)',1.2,'4 4')+line(0,-S,kx,-S,'var(--c-ctg)',4);if(Math.abs(kx)<160)g+=`<circle cx="${kx}" cy="${-S}" r="3.5" fill="var(--c-ctg)"/>`+txt(kx,-S-8,'ctg',{c:'var(--c-ctg)',w:700})}}
+  if(deg>0){const r=26,large=deg>180?1:0;g+=`<path d="M${r} 0 A${r} ${r} 0 ${large} 0 ${Math.cos(a)*r} ${-Math.sin(a)*r}" fill="none" stroke="var(--fk-ink)" stroke-width="1.5"/>`;
+    const m=a/2;g+=txt(Math.cos(m)*40,-Math.sin(m)*40+4,'α',{s:14,c:'var(--fk-ink)'})}
+  g+=line(0,0,px,py,'var(--fk-ink)',2);
+  if(show.cos)g+=line(0,0,px,0,'var(--c-cos)',5)+txt(px/2,s>=0?16:-8,'cos',{c:'var(--c-cos)',w:700});
+  if(show.sin)g+=line(px,0,px,py,'var(--c-sin)',5)+txt(px+(c>=0?8:-8),py/2+4,'sin',{c:'var(--c-sin)',w:700,a:c>=0?'start':'end'});
+  g+=`<circle cx="${px}" cy="${py}" r="8" fill="var(--fk-paper)" stroke="var(--fk-ink)" stroke-width="2.5"/>`;
+  const lx=px+(c>=0?12:-12),ly=py+(s>=0?-12:20);g+=txt(lx,ly,'P',{s:15,c:'var(--fk-ink)',w:700,a:c>=0?'start':'end'});
+  g+='</g>';$('#circle').innerHTML=g}
+function fpath(f,x0,x1,X,Y,lim){let d='',pen=false,prev=null;const N=500;
+  for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;let y=f(x);if(!isFinite(y)||Math.abs(y)>lim||(prev!==null&&Math.abs(y-prev)>lim)){pen=false;prev=isFinite(y)?y:null;continue}
+    d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;prev=y}return d}
+const FF={sin:Math.sin,cos:Math.cos,tg:x=>Math.tan(x),ctg:x=>1/Math.tan(x)};
+function drawGraph(){const X=x=>GX0+x*GKX,Y=y=>GY0-y*GKY;let g='';
+  g+=line(GX0-10,GY0,X(2*PI)+12,GY0,'var(--fk-ink2)')+line(GX0,8,GX0,332,'var(--fk-ink2)');
+  [1,-1].forEach(v=>{g+=line(GX0,Y(v),X(2*PI),Y(v),'var(--fk-grid5)',1,'3 4')+txt(GX0-6,Y(v)+4,v>0?'1':'−1',{a:'end',s:11})});
+  ['π/2','π','3π/2','2π'].forEach((l,i)=>{const x=X((i+1)*PI/2);g+=line(x,GY0-4,x,GY0+4,'var(--fk-ink2)')+txt(x,GY0+17,l,{s:11})});
+  if(show.tg)[PI/2,3*PI/2].forEach(x=>g+=line(X(x),8,X(x),332,'var(--c-tg)',1,'2 5'));
+  if(show.ctg)[PI,2*PI].forEach(x=>g+=line(X(x),8,X(x),332,'var(--c-ctg)',1,'2 5'));
+  ['cos','sin','tg','ctg'].forEach(f=>{if(show[f])g+=`<path d="${fpath(FF[f],0,2*PI,X,Y,1.62)}" fill="none" stroke="${COL[f]}" stroke-width="2.2"/>`});
+  const a=deg*PI/180,xa=X(a);g+=line(xa,8,xa,332,'var(--fk-ink)',1,'4 3');
+  if(show.sin)g+=line(GX0,Y(Math.sin(a)),xa,Y(Math.sin(a)),'var(--c-sin)',1,'3 3')+line(xa,GY0,xa,Y(Math.sin(a)),'var(--c-sin)',4);
+  ['cos','sin','tg','ctg'].forEach(f=>{if(!show[f])return;const y=num(f,deg);if(isFinite(y)&&Math.abs(y)<1.62)g+=`<circle cx="${xa}" cy="${Y(y)}" r="5" fill="${COL[f]}" stroke="var(--fk-paper)" stroke-width="1.5"/>`});
+  g+=txt(xa,22,'α',{s:13,c:'var(--fk-ink)'});$('#graph').innerHTML=g}
+const ROLE={sin:'y-koordinata tačke P (visina)',cos:'x-koordinata tačke P',tg:'y/x — odsječak na tangenti x = 1',ctg:'x/y — odsječak na pravoj y = 1'};
+function drawInfo(){const sp=isSp(deg),di=Math.round(deg);
+  T($('#angleOut'),'\\alpha='+degTex(sp?di:deg)+'='+(sp?piTex(di):ftex(deg*PI/180))+'\\ \\text{rad}');
+  const q=quad(deg);$('#quadOut').textContent=q?QN[q]+' kvadrant':'ugao na osi';
+  let h='';['sin','cos','tg','ctg'].forEach(f=>{const v=sp?EX[f](di):undefined,n=num(f,deg);
+    h+=`<tr><td class="fn ${f}">${f} α</td><td data-t="${v===undefined?'':v===null?'\\text{nije definisan}':v}">${v===undefined?'<span class="mute">—</span>':''}</td><td>${isFinite(n)?fmt(n):'nije definisan'}</td><td class="mute small">${ROLE[f]}</td></tr>`});
+  $('#valTable').innerHTML=h;$$('#valTable [data-t]').forEach(td=>{if(td.dataset.t)T(td,td.dataset.t)});
+  const r=refInfo(deg);let w;
+  if(!r.q){const pts={0:'(1,\\,0)',90:'(0,\\,1)',180:'(-1,\\,0)',270:'(0,\\,-1)'};w=`<b>Zašto?</b> Tačka P leži na osi: \\(P=${pts[Math.round(r.d)]}\\). Sinus je y, kosinus je x. Gdje je imenilac 0, tg ili ctg nije definisan.`}
+  else{const sg={1:['+','+','+'],2:['+','-','-'],3:['-','-','+'],4:['-','+','-']}[r.q];
+    const bt=sp?degTex(Math.round(r.b)):degTex(r.b);
+    w=`<b>Zašto ovi znakovi?</b> U ${QN[r.q]} kvadrantu je x ${sg[1]==='+'?'&gt;':'&lt;'} 0 i y ${sg[0]==='+'?'&gt;':'&lt;'} 0, pa je sin ${sg[0]==='+'?'pozitivan':'negativan'}, cos ${sg[1]==='+'?'pozitivan':'negativan'}, a tg i ctg ${sg[2]==='+'?'pozitivni':'negativni'}. `+
+      (r.q>1?`Po apsolutnoj vrijednosti su isti kao za referentni ugao \\(\\beta=${bt}\\) u I kvadrantu (ugao između OP i x-ose): \\(\\sin\\alpha=${sg[0]==='+'?'':'-'}\\sin\\beta\\), \\(\\cos\\alpha=${sg[1]==='+'?'':'-'}\\cos\\beta\\).`:`U I kvadrantu su sve funkcije pozitivne, kao u pravouglom trouglu sa hipotenuzom OP = 1.`)}
+  $('#whyOut').innerHTML=w;render($('#whyOut'));
+  const s=Math.sin(deg*PI/180),c=Math.cos(deg*PI/180);
+  $('#checkOut').innerHTML=`<b>Provjera identiteta:</b> \\(\\sin^2\\alpha+\\cos^2\\alpha=(${ftex(s)})^2+(${ftex(c)})^2=${ftex(s*s+c*c)}\\). Uvijek 1, jer je P na krugu poluprečnika 1 (Pitagora).`;render($('#checkOut'))}
+function drawReadout(){const sp=isSp(deg),di=Math.round(deg),el=$('#readout');
+  let h='<div class="a" data-t="'+('\\alpha='+degTex(sp?di:deg)+'='+(sp?piTex(di):ftex(deg*PI/180))+'\\,\\text{rad}')+'"></div>';
+  ['sin','cos','tg','ctg'].forEach(f=>{if(!show[f])return;const v=sp?EX[f](di):undefined,n=num(f,deg);
+    let t=FN[f]+'\\alpha=';if(!isFinite(n))t+='\\text{nije def.}';else if(v!==undefined&&v!==null&&!/^-?\d+$/.test(v))t+=v+'\\approx'+ftex(n);else t+=ftex(n);
+    h+='<div class="fn '+f+'" data-t="'+t+'"></div>'});
+  el.innerHTML=h;el.querySelectorAll('[data-t]').forEach(d=>T(d,d.dataset.t))}
+function draw(){$('#degRange').value=deg;drawCircle();drawGraph();drawReadout();if(!anim||Math.round(deg*10)%30===0)drawInfo()}
+
+/* ---------- svođenje ---------- */
+function parseAngle(str){let s=str.trim().toLowerCase().replace(/\s+/g,'').replace(/π/g,'pi').replace(/,/g,'.').replace(/\*/g,'').replace(/[()]/g,'').replace(/°|deg$/g,'').replace(/^α=|^a=/,'');
+  let m=s.match(/^([+-]?\d*)pi(?:\/(\d+))?$/);if(m){const k=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1];const d=m[2]?+m[2]:1;return d?k*180/d:null}
+  m=s.match(/^([+-]?\d+)\/(\d+)pi$/);if(m)return +m[2]?(+m[1])*180/(+m[2]):null;
+  m=s.match(/^([+-]?\d+(?:\.\d+)?)rad$/);if(m)return +m[1]*180/PI;
+  m=s.match(/^[+-]?\d+(?:\.\d+)?$/);if(m)return +s;return null}
+const IDS={2:{sin:'\\sin(180^\\circ-\\beta)=\\sin\\beta',cos:'\\cos(180^\\circ-\\beta)=-\\cos\\beta',tg:'\\operatorname{tg}(180^\\circ-\\beta)=-\\operatorname{tg}\\beta'},
+  3:{sin:'\\sin(180^\\circ+\\beta)=-\\sin\\beta',cos:'\\cos(180^\\circ+\\beta)=-\\cos\\beta',tg:'\\operatorname{tg}(180^\\circ+\\beta)=\\operatorname{tg}\\beta'},
+  4:{sin:'\\sin(360^\\circ-\\beta)=-\\sin\\beta',cos:'\\cos(360^\\circ-\\beta)=\\cos\\beta',tg:'\\operatorname{tg}(360^\\circ-\\beta)=-\\operatorname{tg}\\beta'}};
+function reduce(){const out=$('#redOut');const a=parseAngle($('#redIn').value);
+  if(a===null||!isFinite(a)){out.innerHTML='<p class="err">Ne razumijem unos. Primjeri: 210, -135, 7pi/6, -3π/4, 2.5rad</p>';return}
+  const A=Math.round(a*1e9)/1e9,sp=isSp(A),Ai=Math.round(A),k=Math.floor(A/360+1e-12),a0=Math.round((A-360*k)*1e9)/1e9,r=refInfo(a0);
+  const at=sp?degTex(Ai):degTex(A),a0t=sp?degTex(Math.round(a0)):degTex(a0);let n=0,h='';
+  const st=(t,b)=>`<div class="step"><h3><span class="n">${++n}</span>${t}</h3><div class="steps-body">${b}</div></div>`;
+  h+=st('Ugao u stepenima i radijanima',`\\(\\alpha=${at}=${sp?piTex(Ai):ftex(A*PI/180)}\\ \\text{rad}\\)`+(sp?'':'<p class="mute small">Ugao nije djeljiv sa 15°, pa vrijednosti dajem približno.</p>'));
+  if(k!==0)h+=st('Skini pune krugove (periodičnost)',`\\(\\alpha=${a0t}${k>0?'+':'-'}${Math.abs(k)===1?'':Math.abs(k)+'\\cdot'}360^\\circ\\)<div class="why"><b>Zašto smijem?</b> Svaki pun krug (360° = 2π) vraća tačku P na isto mjesto, pa je \\(\\sin\\alpha=\\sin${a0t}\\) i \\(\\cos\\alpha=\\cos${a0t}\\).${k<0?' Kod negativnog ugla dodajemo pune krugove dok ne dobijemo ugao između 0° i 360°.':''}</div>`);
+  if(!r.q){const pts={0:[0,1,0],90:[1,0,null],180:[0,-1,0],270:[-1,0,null]}[Math.round(a0)];
+    h+=st('Ugao je na osi',`Tačka \\(P=(${pts[1]},\\,${pts[0]})\\), pa se vrijednosti čitaju direktno: sinus je y, kosinus je x.`)}
+  else{h+=st('Odredi kvadrant',`\\(${a0t}\\) je u <b>${QN[r.q]} kvadrantu</b>. Znakovi tamo: `+['','sve funkcije su +','samo sin je + (cos, tg, ctg su −)','samo tg i ctg su + (sin i cos su −)','samo cos je + (sin, tg, ctg su −)'][r.q]+'.');
+    if(r.q>1){const bt=sp?degTex(Math.round(r.b)):degTex(r.b),form={2:'180^\\circ-'+a0t,3:a0t+'-180^\\circ',4:'360^\\circ-'+a0t}[r.q];
+      h+=st('Referentni ugao (u I kvadrantu)',`\\(\\beta=${form}=${bt}\\)<div class="forms" style="margin-top:8px">${['sin','cos','tg'].map(f=>`<div class="form"><div class="t">\\(${IDS[r.q][f]}\\)</div></div>`).join('')}</div><div class="why"><b>Zašto?</b> β je oštar ugao između OP i x-ose. Tačka P je ogledalo tačke za ugao β, pa su |x| i |y| isti, a mijenja se samo znak.</div>`)}}
+  let tb='<div class="tbl"><table><tbody>';['sin','cos','tg','ctg'].forEach(f=>{const v=val(f,A);tb+=`<tr><td class="fn ${f}">\\(${FN[f]}\\,${at}\\)</td><td>\\(=${v.tex}\\)</td><td class="mute">${v.exact&&!v.undef?fmt(num(f,A)):''}</td></tr>`});tb+='</tbody></table></div>';
+  h+=st('Rezultat',tb+`<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="toCircle">Prikaži na jediničnom krugu</button></div>`);
+  out.innerHTML=h;render(out);$('#toCircle').addEventListener('click',()=>{if(!isSp(a0)&&snap)setSnap(false);deg=a0;showTab('krug');draw();window.scrollTo({top:0,behavior:'smooth'})})}
+$('#redGo').addEventListener('click',reduce);$('#redIn').addEventListener('keydown',e=>{if(e.key==='Enter')reduce()});
+['150','225','-60','1110','7pi/6','5π/3','-3pi/4','11pi/6'].forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p;b.onclick=()=>{$('#redIn').value=p;reduce()};$('#redPresets').appendChild(b)});
+function baseTable(){const D=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+  let h='<thead><tr><th>α</th>'+D.map(d=>`<th>\\(${d}^\\circ\\)</th>`).join('')+'</tr><tr><th>rad</th>'+D.map(d=>`<th>\\(${piTex(d)}\\)</th>`).join('')+'</tr></thead><tbody>';
+  ['sin','cos','tg','ctg'].forEach(f=>{h+=`<tr><td class="fn ${f}">${f}</td>`+D.map(d=>{const v=EX[f](d);return `<td>${v===null?'<span class="mute">—</span>':`\\(${v}\\)`}</td>`}).join('')+'</tr>'});
+  $('#baseTable').innerHTML=h+'</tbody>';$('#baseTable').insertAdjacentHTML('afterend','<p class="mute small">— znači da funkcija nije definisana (dijeljenje nulom).</p>')}
+
+/* ---------- transformacije ---------- */
+let tf='sin';
+$$('[data-tf]').forEach(b=>b.addEventListener('click',()=>{tf=b.dataset.tf;$$('[data-tf]').forEach(x=>x.classList.toggle('on',x===b));drawTrans()}));
+['sA','sB','sC','sD'].forEach(id=>$('#'+id).addEventListener('input',drawTrans));
+[['y = 2 sin x',['sin',2,1,0,0]],['y = sin 2x',['sin',1,2,0,0]],['y = sin(x − π/3)',['sin',1,1,-4,0]],['y = −cos x + 1',['cos',-1,1,0,1]],['y = 3 sin(2x + π/2) − 1',['sin',3,2,6,-1]],['y = ½ cos(x/2)',['cos',.5,.5,0,0]]].forEach(([l,v])=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>{tf=v[0];$$('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===tf));$('#sA').value=v[1];$('#sB').value=v[2];$('#sC').value=v[3];$('#sD').value=v[4];drawTrans()};$('#trPresets').appendChild(b)});
+const nt=x=>x===.5?'\\tfrac12':x===-.5?'-\\tfrac12':ftex(x);
+function drawTrans(){const A=+$('#sA').value,B=+$('#sB').value,Ck=+$('#sC').value,D=+$('#sD').value,C=Ck*PI/12,b2=Math.round(B*2);
+  T($('#vA'),nt(A));T($('#vB'),nt(B));T($('#vC'),fracPi(Ck,12));T($('#vD'),nt(D));
+  const F=FN[tf];let arg=(B===1?'':B===.5?'\\tfrac{x}{2}':nt(B))+(B===.5?'':'x');if(Ck)arg+=(Ck>0?'+':'-')+fracPi(Math.abs(Ck),12);
+  const needP=Ck!==0||(B!==1);let eq='y='+(A===1?'':A===-1?'-':nt(A)+'\\,')+F+(needP?'\\left('+arg+'\\right)':'\\,'+arg)+(D?(D>0?'+':'-')+nt(Math.abs(D)):'');
+  T($('#trEq'),eq);
+  const X0=280,KX=42,Y0=170,KY=36,X=x=>X0+x*KX,Y=y=>Y0-y*KY;let g='';
+  for(let i=-4;i<=4;i++){if(i)g+=line(X(i*PI/2),12,X(i*PI/2),328,'var(--fk-grid)')}
+  for(let j=-4;j<=4;j++){if(j)g+=line(14,Y(j),546,Y(j),'var(--fk-grid)')+txt(X0-5,Y(j)+4,j,{a:'end',s:10})}
+  g+=line(12,Y0,548,Y0,'var(--fk-ink2)')+line(X0,8,X0,332,'var(--fk-ink2)');
+  ['−2π','−3π/2','−π','−π/2','','π/2','π','3π/2','2π'].forEach((l,i)=>{if(l)g+=txt(X((i-4)*PI/2),Y0+15,l,{s:10})});
+  const base=FF[tf],fx=x=>A*base(B*x+C)+D;
+  g+=`<path d="${fpath(base,-2*PI,2*PI,X,Y,9)}" fill="none" stroke="var(--fk-ink2)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  if(A!==0){[D+Math.abs(A),D-Math.abs(A)].forEach(v=>g+=line(14,Y(v),546,Y(v),'var(--fk-n)',1,'2 4'))}
+  g+=line(14,Y(D),546,Y(D),'var(--fk-o)',1,'6 4');
+  const Tp=2*PI/B;let s0=-C/B;while(s0<-2*PI)s0+=Tp;while(s0>2*PI-Tp&&s0-Tp>=-2*PI)s0-=Tp;
+  if(s0+Tp<=2*PI+1e-9)g+=line(X(s0),Y(D),X(s0+Tp),Y(D),'var(--fk-o)',5)+line(X(s0),Y(D)-7,X(s0),Y(D)+7,'var(--fk-o)',2)+line(X(s0+Tp),Y(D)-7,X(s0+Tp),Y(D)+7,'var(--fk-o)',2);
+  g+=`<path d="${fpath(fx,-2*PI,2*PI,X,Y,9)}" fill="none" stroke="var(--fk-blue)" stroke-width="2.6"/>`;
+  $('#trGraph').innerHTML=g;
+  const per=fracPi(4,b2),sh=fracPi(-Ck,6*b2),aa=Math.abs(A);
+  let h=`<div class="tbl" style="margin-top:12px"><table><tbody>
+   <tr><td>Amplituda</td><td>\\(|A|=${nt(aa)}\\)</td><td class="mute small">koliko se grafik penje iznad i spušta ispod prave y = D</td></tr>
+   <tr><td>Period</td><td>\\(T=\\dfrac{2\\pi}{B}=${per}\\)</td><td class="mute small">${B>1?'B &gt; 1 sabija grafik: period je kraći':B<1?'B &lt; 1 razvlači grafik: period je duži':'kao osnovna funkcija'}</td></tr>
+   <tr><td>Fazni pomak</td><td>\\(-\\dfrac{C}{B}=${sh}\\)</td><td class="mute small">${Ck===0?'nema pomaka':Ck>0?'grafik se pomjera ulijevo':'grafik se pomjera udesno'}</td></tr>
+   <tr><td>Vertikalni pomak</td><td>\\(D=${nt(D)}\\)</td><td class="mute small">${D===0?'nema pomaka':D>0?'gore':'dolje'}</td></tr>
+   <tr><td>Skup vrijednosti</td><td>\\(\\left[${nt(D-aa)},\\ ${nt(D+aa)}\\right]\\)</td><td class="mute small">\\([D-|A|,\\ D+|A|]\\)</td></tr></tbody></table></div>`;
+  const stp=[];if(B!==1)stp.push(`\\(${F}x\\to${F}(${B===.5?'\\tfrac x2':nt(B)+'x'})\\): ${B>1?'sabijanje':'razvlačenje'} po x-osi (svaka x-koordinata se dijeli sa ${fmt(B)}, period postaje \\(${per}\\)).`);
+  if(Ck)stp.push(`\\(${F}(Bx+C)=${F}\\left(B\\left(x+\\tfrac{C}{B}\\right)\\right)\\): pomak za \\(${fracPi(Math.abs(Ck),6*b2)}\\) ${Ck>0?'ulijevo':'udesno'}. Pomjera se za \\(\\frac{C}{B}\\), a ne za \\(C\\).`);
+  if(A!==1)stp.push(`Množenje sa \\(A=${nt(A)}\\): ${aa!==1?(aa>1?'istezanje':'sabijanje')+' po y-osi (svaka y-koordinata se množi sa '+fmt(aa)+')'+(A<0?', ':''):''}${A<0?'odraz preko x-ose':''}.`);
+  if(D)stp.push(`\\(+D\\): cijeli grafik ide ${D>0?'gore':'dolje'} za ${fmt(Math.abs(D))}.`);
+  h+=stp.length?`<div class="why"><b>Redoslijed crtanja iz osnovnog grafika:</b><ol style="margin:6px 0 0;padding-left:20px">${stp.map(s=>'<li>'+s+'</li>').join('')}</ol></div>`:`<div class="why"><b>Osnovna funkcija.</b> Pomjeraj klizače i posmatraj šta svaki parametar radi.</div>`;
+  if(A===0)h+='<div class="hint"><b>A = 0</b> daje konstantu y = D.</div>';
+  $('#trInfo').innerHTML=h;render($('#trInfo'))}
+
+/* ---------- vježba ---------- */
+const QT=[['val','Tačne vrijednosti'],['d2r','Stepeni → radijani'],['r2d','Radijani → stepeni'],['kv','Kvadranti i znak'],['per','Period'],['id','Identiteti']];
+let qOn=new Set(QT.map(q=>q[0])),sc={ok:0,all:0,st:0};
+QT.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip on';b.textContent=l;b.onclick=()=>{if(qOn.has(k)){if(qOn.size>1)qOn.delete(k)}else qOn.add(k);b.classList.toggle('on',qOn.has(k));newQ()};$('#qTypes').appendChild(b)});
+const POOL_SC=['0','\\frac{1}{2}','-\\frac{1}{2}','\\frac{\\sqrt2}{2}','-\\frac{\\sqrt2}{2}','\\frac{\\sqrt3}{2}','-\\frac{\\sqrt3}{2}','1','-1'];
+const POOL_T=['0','1','-1','\\sqrt3','-\\sqrt3','\\frac{\\sqrt3}{3}','-\\frac{\\sqrt3}{3}','\\text{nije definisan}'];
+const UND='\\text{nije definisan}';
+function opts(correct,cands,pool){const s=[correct];for(const c of cands)if(c!=null&&!s.includes(c)&&s.length<4)s.push(c);let g=0;while(s.length<4&&pool.length&&g++<200){const c=pick(pool);if(!s.includes(c))s.push(c)}return shuffle(s)}
+const QUADS=['','\\left(0,\\tfrac{\\pi}{2}\\right)','\\left(\\tfrac{\\pi}{2},\\pi\\right)','\\left(\\pi,\\tfrac{3\\pi}{2}\\right)','\\left(\\tfrac{3\\pi}{2},2\\pi\\right)'];
+const GEN={
+ val(){const angs=[];for(let d=-360;d<=720;d+=15)if(d%30===0||d%45===0)angs.push(d);const d=pick(angs),f=pick(['sin','cos','tg','ctg']),useRad=Math.random()<.7;
+  const c=EX[f](d)??UND,other={sin:'cos',cos:'sin',tg:'ctg',ctg:'tg'}[f],o=EX[other](d)??UND,r=refInfo(d);
+  const at=useRad?piTex(d):degTex(d);
+  let ex;if(!r.q)ex=`Ugao je na osi, tačka P je \\((\\cos,\\sin)=(${exCos(d)},\\,${exSin(d)})\\).`;
+  else{const a0=mod(d,360);ex=(a0!==d?`Svedemo na \\([0,2\\pi)\\): \\(${useRad?piTex(a0):degTex(a0)}\\). `:'')+`To je ${QN[r.q]} kvadrant, referentni ugao \\(\\beta=${useRad?piTex(r.b):degTex(r.b)}\\), a \\(${FN[f]}\\beta=${EX[f](r.b)}\\). Znak u ${QN[r.q]} kvadrantu daje \\(${c}\\).`}
+  return {q:`Kolika je tačna vrijednost \\(${FN[f]}\\left(${at}\\right)\\)?`,c,o:opts(c,[c===UND?null:neg(c),o,o===UND?null:neg(o)],f==='sin'||f==='cos'?POOL_SC:POOL_T),ex}},
+ d2r(){const d=15*(1+rnd(24)),c=piTex(d);const cand=[piTex(d+15),piTex(180-d||90),piTex(d*2),piTex(Math.abs(d-30)||45),piTex(360-d||60)];
+  return {q:`Koliko je \\(${d}^\\circ\\) u radijanima?`,c,o:opts(c,shuffle(cand),[30,45,60,90,120,135].map(piTex)),ex:`\\(${d}^\\circ\\cdot\\dfrac{\\pi}{180^\\circ}=${c}\\). Skrati razlomak \\(\\frac{${d}}{180}\\).`}},
+ r2d(){const d=15*(1+rnd(24)),c=d+'^\\circ';const cand=[(d+15),(180-d||90),(d*2),(Math.abs(d-30)||45),(360-d||60)].map(x=>x+'^\\circ');
+  return {q:`Koliko je \\(${piTex(d)}\\) u stepenima?`,c,o:opts(c,shuffle(cand),['30^\\circ','60^\\circ','120^\\circ','150^\\circ']),ex:`Zamijeni \\(\\pi\\) sa \\(180^\\circ\\): \\(${piTex(d).replace(/\\pi/,'\\cdot180^\\circ')}=${d}^\\circ\\).`}},
+ kv(){const q=1+rnd(4),sgn={sin:q<=2,cos:q===1||q===4,tg:q===1||q===3};const pr=pick([['sin','cos'],['sin','tg'],['cos','tg']]);
+  const cond=pr.map(f=>`${FN[f]}\\alpha${sgn[f]?'>':'<'}0`).join('\\ \\text{ i }\\ ');const c='\\text{'+QN[q]+' kvadrant}';
+  return {q:`U kom kvadrantu je ugao \\(\\alpha\\) ako je \\(${cond}\\)?`,c,o:[1,2,3,4].map(i=>'\\text{'+QN[i]+' kvadrant}'),
+   ex:`Sinus je y (pozitivan u I i II), kosinus je x (pozitivan u I i IV), tangens je y/x (pozitivan u I i III). Oba uslova važe samo u ${QN[q]} kvadrantu.`}},
+ per(){const f=pick(['sin','cos','tg','ctg']),Bs=[[2,1],[3,1],[4,1],[1,2],[1,3],[2,3],[3,2]],[p,q]=pick(Bs),bn=f==='sin'||f==='cos'?2:1;
+  const Bt=q===1?String(p):`\\tfrac{${p}}{${q}}`,Ct=pick(['',`+\\tfrac{\\pi}{3}`,`-\\tfrac{\\pi}{4}`,`+1`]);
+  const c=fracPi(bn*q,p);const cand=[fracPi(bn*p,q),fracPi((3-bn)*q,p),fracPi(bn,1),fracPi(bn*q*2,p)];
+  return {q:`Koliki je osnovni period funkcije \\(y=${FN[f]}\\left(${Bt}x${Ct}\\right)\\)?`,c,o:opts(c,cand,['\\pi','2\\pi','\\frac{\\pi}{2}','4\\pi']),
+   ex:`Osnovni period za ${f} je \\(${bn===2?'2\\pi':'\\pi'}\\), a \\(T=\\dfrac{${bn===2?'2\\pi':'\\pi'}}{|B|}=\\dfrac{${bn===2?'2\\pi':'\\pi'}}{${Bt}}=${c}\\).${Ct?' Sabirak C pomjera grafik, ali ne mijenja period.':''}`}},
+ id(){const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),q=1+rnd(4),sS=q<=2?1:-1,sC=(q===1||q===4)?1:-1;
+  const giv=pick(['sin','cos']),ask=pick(giv==='sin'?['cos','tg']:['sin','tg']);
+  const sv=giv==='sin'?[sS*a,c]:[sC*a,c];const sinN=giv==='sin'?sS*a:sS*b,cosN=giv==='sin'?sC*b:sC*a;
+  const ans={sin:frac(sinN,c),cos:frac(cosN,c),tg:frac(sinN,cosN)}[ask];
+  const alt=ask==='tg'?[frac(-sinN,cosN),frac(cosN,sinN),frac(-cosN,sinN)]:[frac(-(ask==='sin'?sinN:cosN),c),frac(giv==='sin'?sS*a:sC*a,c),frac(-(giv==='sin'?sS*a:sC*a),c)];
+  const other=giv==='sin'?'cos':'sin';
+  return {q:`Ako je \\(${FN[giv]}\\alpha=${frac(sv[0],sv[1])}\\) i \\(\\alpha\\in${QUADS[q]}\\), koliko je \\(${FN[ask]}\\alpha\\)?`,c:ans,o:opts(ans,alt,[]),
+   ex:`\\(${FN[other]}^2\\alpha=1-${FN[giv]}^2\\alpha=1-\\frac{${a*a}}{${c*c}}=\\frac{${b*b}}{${c*c}}\\), pa je \\(|${FN[other]}\\alpha|=\\frac{${b}}{${c}}\\). U ${QN[q]} kvadrantu je ${other} ${(other==='sin'?sS:sC)>0?'pozitivan':'negativan'}: \\(\\sin\\alpha=${frac(sinN,c)}\\), \\(\\cos\\alpha=${frac(cosN,c)}\\)`+(ask==='tg'?`, pa je \\(\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}=${ans}\\).`:'.')}}
+};
+let cur=null;
+function newQ(){const k=pick([...qOn]);cur=GEN[k]();$('#qText').innerHTML=cur.q;render($('#qText'));$('#qFb').innerHTML='';
+  const box=$('#qOpts');box.innerHTML='';cur.o.forEach(o=>{const b=document.createElement('button');b.className='opt';T(b,o);b.onclick=()=>answer(b,o);box.appendChild(b)})}
+function answer(btn,o){const ok=o===cur.c;sc.all++;if(ok){sc.ok++;sc.st++}else sc.st=0;
+  $$('.opt').forEach((b,i)=>{b.disabled=true;if(cur.o[i]===cur.c)b.classList.add('ok')});if(!ok)btn.classList.add('bad');
+  $('#sOk').textContent=sc.ok;$('#sAll').textContent=sc.all;$('#sStreak').textContent=sc.st;
+  $('#qFb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Tačno.':'Nije tačno.'}</div><div class="why"><b>Objašnjenje.</b> ${cur.ex}</div>`;render($('#qFb'))}
+$('#qNext').addEventListener('click',newQ);
+
+/* ---------- start ---------- */
+function init(){if(go.d)return;go.d=1;draw();baseTable();reduce();drawTrans();newQ();render(document.body)}
+function go(){const l=document.querySelector('link[href*="katex.min.css"]');if(l&&!l.sheet&&!go.w){go.w=1;l.addEventListener('load',()=>{KOUT=null;init()});l.addEventListener('error',init);setTimeout(()=>{if(!go.d)init()},1500);return}init()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<!--fk-legal:start--><div class="fk-legal" style="box-sizing:border-box;max-width:var(--fk-w,1080px);margin:28px auto 0;padding:12px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))"><p style="margin:0;padding-top:10px;border-top:1px solid var(--fk-rule,#c8d1ce);font:11.5px/1.45 var(--fk-body,system-ui,sans-serif);color:var(--fk-ink2,#4b5761);max-width:90ch;opacity:.85"><b>Odricanje od odgovornosti.</b> Sadržaj ovog sajta služi isključivo za vježbu i ličnu pripremu i nije zvanični materijal fakulteta ni predmetnih nastavnika. Sajt nije povezan sa Univerzitetom u Banjoj Luci ni sa Građevinskim fakultetom. Autor ne garantuje tačnost, potpunost ni aktuelnost pitanja, odgovora, rješenja i postupaka, niti da će se bilo koje pitanje ili tip zadatka pojaviti na kolokvijumu ili ispitu. Sajt se koristi na sopstvenu odgovornost: autor ne odgovara za rezultate na kolokvijumima i ispitima, za odluke donesene na osnovu sadržaja, niti za bilo kakvu direktnu ili indirektnu štetu nastalu korištenjem sajta. Za tačne informacije mjerodavni su zvanični materijali i predmetni nastavnici. Greške, pitanja i zahtjeve za uklanjanje sadržaja (npr. ako smatrate da je nešto objavljeno bez dozvole nosioca autorskih prava) pošaljite preko <a href="https://github.com/DjUK400/djuk400.github.io/issues" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">kontakt stranice na GitHubu</a>.</p></div><!--fk-legal:end-->
+</body>
+</html>
