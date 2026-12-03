@@ -27,7 +27,7 @@ APPS = [
   ["prava veličina", "uglovi", "udaljenosti", "presjeci"], "/Nacrtna-Geometrija-Zadaci-Sa-Vijezbi/priprema-k1-transformacije/"),
  ("Informatika", "?!", "--fk-p", "Informatika 1 · kviz i kartice",
   "Pitanja za teorijske kolokvijume i pitanja sa testova: kviz, kartice, lista sa odgovorima i PDF.",
-  ["sa testova", "lista 51", "lista 136", "kviz", "kartice", "PDF"], "/informatika/"),
+  ["popravni", "sa testova", "lista 51", "lista 136", "kviz", "kartice", "PDF"], "/informatika/"),
 ]
 
 CSS = """

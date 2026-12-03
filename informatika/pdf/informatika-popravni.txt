@@ -1,0 +1,251 @@
+Informatika 1 – popravni
+========================
+Pitanja sa prvog testa, novembar 2026: SP Građevinarstvo A i B, SP Geodezija; identična pitanja su izbačena (25 od 30). Služi samo za vježbu; nije zvanični materijal fakulteta. Izvor: djuk400.github.io/informatika
+
+1. Šta proučava informatika?
+(Bilo na: Građevinarstvo A)
+Naziv je dao francuski naučnik Philippe Dreyfus 1962. spajanjem riječi information i automatique. Informatika je nauka sa interdisciplinarnim karakterom.
+Šta proučava: prikupljanje, predstavljanje, obradu, čuvanje i prenos informacija; po skripti – sastav, funkciju, organizaciju, razvoj i funkcionisanje informacionih sistema sa kompjuterskom podrškom, kao i strukturu i svojstva informacije i zakonitosti informacionih djelatnosti. Obuhvata hardver, softver, podatke, mreže i informacione sisteme.
+Definicija: integralna nauka o informacijama u najširem smislu, koja proučava zakonitosti u informaciono-dokumentacionoj djelatnosti, a razvila se primjenom tehničkih sredstava za obradu podataka, u prvom redu računara.
+Temelji: kompjuterske nauke, informacione nauke i telekomunikacione nauke.
+
+2. Kako će AI promijeniti arhitekturu, građevinarstvo i geodeziju?
+(Bilo na: Građevinarstvo A)
+Napomena: ovo pitanje nema gotov odgovor u skripti; odgovor je sastavljen iz tema o AI i softveru u građevinarstvu.
+Vještačka inteligencija (AI) mijenja projektovanje, građenje i premjer tako što preuzima ponavljajuće poslove, analizira velike količine podataka i predlaže rješenja, dok odgovornost i provjera ostaju na inženjeru.
+Arhitektura: generativni dizajn (AI predlaže više varijanti rasporeda i forme prema zadatim uslovima), brze vizualizacije i renderi iz skice ili teksta, analiza osvjetljenja, energije i akustike već u ranoj fazi.
+Građevinarstvo: AI u BIM modelima (automatska provjera kolizija i propisa, predmjer i predračun), optimizacija konstrukcija i rokova, praćenje gradilišta kamerama i dronovima (napredak radova, bezbjednost), IoT senzori i BMS za prognozu potrošnje i preventivno održavanje objekata, roboti i fizička AI na gradilištu.
+Geodezija: automatska obrada snimaka sa dronova i satelita (fotogrametrija), klasifikacija oblaka tačaka sa laserskih skenera, prepoznavanje objekata i promjena u prostoru, ažuriranje GIS-a i katastra, praćenje deformacija i klizišta.
+Rizici i ograničenja: greške i „izmišljeni“ rezultati, pristrasnost i kvalitet podataka, privatnost i sigurnost, autorska prava; zato je potrebna ljudska provjera i stručna odgovornost.
+
+3. Blagovremenost i aktuelnost informacije
+(Bilo na: Građevinarstvo A, Geodezija)
+Blagovremenost i aktuelnost su vremenske dimenzije informacije. Informacija ima najveću vrijednost ako je raspoloživa onda kada je potrebna za rješavanje problema. Blagovremenost znači da je informacija raspoloživa onda kada je potrebna. Ako je informacija raspoloživa sa zakašnjenjem, njena vrijednost se bitno umanjuje.
+Aktualnost informacije određuje se u odnosu na vrijeme kada je podatak nastao, odnosno na vrijeme događaja na koji se odnosi.
+
+4. Sistemski softver
+(Bilo na: Građevinarstvo A)
+Sistemski softver čine programi koji kontrolišu i podržavaju funkcionisanje računarskog sistema dok on izvršava zadatke obrade podataka. ISO: aplikaciono nezavisan softver koji potpomaže izvršenje aplikativnog softvera; IEEE: softver za olakšanje operacija i održavanje računarskog sistema (npr. operativni sistemi).
+Obuhvata:
+
+ - operativne sisteme – upravljaju procesima, memorijom, datotekama, korisnicima i uređajima (Windows, Linux, macOS, Android); najvažniji sistemski paket;
+ - sisteme za upravljanje bazama podataka (DBMS);
+ - komunikacione monitore;
+ - uslužne programe – zaštita, arhiviranje, rezervne kopije, dijagnostika;
+ - prevodioce za programske jezike;
+ - drajvere – omogućavaju OS-u da komunicira sa konkretnim uređajem;
+ - firmver – softver niskog nivoa ugrađen u uređaj, za pokretanje i osnovno upravljanje.
+Suprotno njemu, aplikativni softver služi specifičnim potrebama korisnika.
+
+5. Ugrađeni softver, IoT i edge computing
+(Bilo na: Građevinarstvo A, Geodezija)
+Internet stvari (IoT):
+IoT su senzori i uređaji koji prikupljaju podatke i razmjenjuju komande, povezujući fizički svijet. Primjenjuje se u pametnim zgradama, industriji 4.0, poljoprivredi i saobraćaju. Primjer pametne zgrade je tok: senzor temperature → informacioni sistem → analiza → odluka → upravljanje HVAC sistemom.
+Edge computing i softver u realnom vremenu:
+Edge computing je obrada blizu izvora podataka, što smanjuje kašnjenje i mrežni saobraćaj. Softver u realnom vremenu mora dati rezultat u definisanom vremenskom roku, pa je važna predvidljivost odziva. Ugrađeni softver upravlja funkcijama uređaja kao što su automobil, medicinski instrument ili kućni aparat.
+
+6. Web, mobilni i distribuirani softver
+(Bilo na: Građevinarstvo A)
+Načini isporuke softvera:
+
+ - Lokalno instaliran: obrada se odvija na korisnikovom uređaju.
+ - Web aplikacija: radi preko pregledača.
+ - Mobilna aplikacija: za telefon ili tablet, može koristiti senzore i kameru.
+ - Cloud softver: usluge preko mreže, uz elastično skaliranje.
+ - Hibridni pristup: kombinacija lokalnog rada i clouda.
+
+API, web servisi i distribuirani softver:
+
+ - API je „ugovor”, odnosno skup pravila kako jedna aplikacija traži uslugu ili podatke od druge. Analogija je konobar u restoranu.
+ - Web servis je API koji radi preko mreže, najčešće preko HTTP-a.
+ - Klijent-server: klijent šalje zahtjeve, a server ih obrađuje.
+ - Distribuirani sistemi: komponente rade na više računara kao jedna usluga.
+ - Mikrousluge: aplikacija je podijeljena na manje, nezavisne servise.
+
+7. Iterativno – inkrementalni razvoj
+(Bilo na: Građevinarstvo A)
+Iterativno-inkrementalni razvoj:
+To je osnovna paradigma objektno-orijentisanih pristupa: „Planiraj malo, analiziraj malo, projektuj malo, implementiraj malo!”
+Evolutivni (spiralni ili iterativni) model:
+Evolutivni (spiralini ili iterativni) model se zasniva na ideji “do globalnog ka detaljnom” u više iteracija primjene faza i koraka metodologije životnog ciklusa. Brži prelazak u narednu faz treba da omogući bolje osnove za kasnije uspješno okončanje predhodne faze. Projekat informacionog sistema se djeli na niz manjih potprojekata koji pokrivaju podsisteme. Radi se nekoliko verzija, tako da je svaka naredna bolje riješenje dobiveno evolucijom prethodnog.
+
+8. Zavisni entiteti
+(Bilo na: Građevinarstvo A, Geodezija)
+Zavisni entiteti su entiteti čija egzistencija i identifikacija zavise od drugog ili drugih entiteta. Grafički se prikazuju kao zaobljeni pravougaonici sa nazivom tipa entiteta.
+Četiri grupe:
+
+ - Karakteristični (slabi) – grupa atributa koji se ponavljaju više puta za jedan entitet i identifikuju se preko nezavisnog entiteta (npr. OSOBA i ISPLATA);
+ - Asocijativni – sastavljen od više veza između dva ili više entiteta i nosi informaciju o višeznačnoj vezi (npr. CERTIFIKAT između OSOBA i JEZIK);
+ - Projektni – kao asocijativni, ali bez sopstvenih atributa, samo sa identifikatorima povezanih entiteta;
+ - Entitet kategorija – ima vezu tipa potkategorija: nadređeni entitet sa zajedničkim osobinama (OSOBA) i podređeni (KONSULTANT, REDOVNI) koji se identifikuju ključem nadređenog.
+
+9. Identifikujuća veza
+(Bilo na: Građevinarstvo A)
+Ključevi entiteta “roditelj” predstavljaju dio identiteta entiteta “dijete”, tj. entitet “dijete” zavisi od entiteta “roditelj” preko identifikatora. Identifikujuća veza je prikazana punom linijom i povezuje entitet “roditelj” sa entitetom “dijete” sa tačkom na strani entiteta “dijete”.Entitet “roditelj” ima svoj nezavisni primarni ključ, a entitet “dijete” ima složeni ključ koji se sastoji od svog ključa i prenesenog roditeljskog ključa.
+Instance entiteta “roditelj” se definišu nezavisno, a instance entiteta “dijete” se ne mogu identifikovati bez identifikatora entiteta “roditelj”.
+
+10. Preneseni (strani) ključ
+(Bilo na: Građevinarstvo A, Geodezija)
+Preneseni ključ je kolekcija atributa koji u posmatranom entitetu nisu ključ, ali su zato ključ u nekom drugom entitetu. Prenesenik ključ (Foreign Key) jeste atribut koji povezuje entitet “dijete” i određen je oznakom FK, koja dolazi iza imena atributa.
+Migracija ključeva može biti u oblasti opisa i tada je u pitanju neidentifikujuća veza (označena isprekidanom linijom) ili u oblasti ključeva, kada je u pitanju identifikujuća veza (oznaka punom linijom).
+Preneseni ključevi mogu imati i drugo ime, što se definiše i kao uloga atributa u entitetu. Ime uloge (Rolename) predstavlja novo ime za prenesene ključne atribute koji definišu ulogu koju ti atributi igraju u tom entitetu.
+
+11. Podatak, informacija i znanje
+(Bilo na: Geodezija)
+Razlika između podatka, informacije i znanja:
+
+ - Podatak je sirov zapis (npr. 14 °C).
+ - Informacija je podatak stavljen u kontekst (npr. u prostoriji je 14 °C u 9 časova).
+ - Znanje je tumačenje informacije i njena upotreba za odluku (npr. upoređivanje sa komforom, sezonom i prethodnim mjerenjima).
+Tok je: podaci → obrada i kontekst → informacija → tumačenje i odluka.
+Pojam podatka i informacije:
+Podatak je kodirana predstava o nekoj činjenici iz realnog svijeta. Obradom podatka nastaje informacija. Informacija je protumačeni podatak o nekoj pojavi iz realnog svijeta. (podaci - input, obrada - proces, informacija – output)
+
+12. AI agenti (vještački inteligentni agenti)
+(Bilo na: Geodezija)
+Klasični chatbot radi po principu pitanje → odgovor. AI agent radi ovako: cilj → planiranje → korištenje alata → izvršavanje → provjera → sljedeći korak. Agent samostalno izvršava složene zadatke. Četiri ključne komponente su:
+
+ - Profil/uloga: ko je agent i koja su njegova pravila.
+ - Memorija: kratkoročna i dugoročna.
+ - Planiranje: razbijanje cilja na korake i ispravljanje plana.
+ - Alati: internet, kôd, e-mail, API-ji.
+Pouzdanost i kontrola ostaju izazov.
+
+13. Kako se softver klasifikuje?
+(Bilo na: Geodezija)
+Kriteriji podjele softvera:
+Softver se dijeli prema:
+
+ - namjeni: sistemski, aplikativni, razvojni;
+ - načinu isporuke: lokalni, web, mobilni, cloud, ugrađeni;
+ - načinu rada: samostalni, klijent-server, distribuirani, real-time;
+ - oblasti primjene: poslovni, obrazovni, naučni…;
+ - licenci: vlasnički, otvoreni, slobodni, freeware, shareware;
+ - arhitekturi: desktop, web, mobilni, mikrousluge.
+Jedan proizvod može pripadati u više kategorija. Softver se dijeli i na softverske pakete (nabavljeni od prodavaca) i korisnički razvijen softver (napravljen unutar organizacije).
+Podjela softvera:
+Softver (ANSI): programi, procedure, pravila i pripadajuća dokumentacija povezana sa operacijama sistema. Softverski resursi se sastoje od programa (instrukcije koje usmjeravaju rad hardvera) i postupaka (usmjeravaju aktivnost ljudi koji koriste sistem).
+Dvije glavne vrste programa:
+
+ - Sistemski softver – programi koji kontrolišu i podržavaju funkcionisanje računarskog sistema (ISO: aplikaciono nezavisni softver koji potpomaže izvršenje aplikativnog; IEEE: softver za olakšanje operacija i održavanje sistema). Obuhvata: operativne sisteme, sisteme za upravljanje bazama podataka (DBMS), komunikacione monitore, uslužne programe i prevodioce za programske jezike.
+ - Aplikativni softver (IEEE) – softver za ispunjenje specifičnih potreba korisnika (npr. navigacija, kontrola procesa); diktira konkretnu primjenu računara.
+Prema porijeklu:
+
+ - softverski paketi – nabavljeni od prodavaca softvera, proizvođača računara ili drugih korisnika;
+ - korisnički razvijen softver – razvili ga korisnici ili programeri unutar organizacije.
+Računarski sistemi se dijele i po veličini (mikro, mini, veliki, superkompjuterski), po vrsti i po namjeni (opštenamjenski, specijalizovani).
+
+14. Faze softver inženjeringa
+(Bilo na: Geodezija)
+- Specifikacija softvera
+ - Definisani zahtjevi(Uključuju opisivanje zahtjeva novog sistema, posebno opisanih kao funkcionalni i nefunkcionalni zahtjevi. Kada je definisani zahtjev kompletan softver inženjer može da počne zadatak dizajniranja softvera koji će biti implementovan.)
+ - Specificirani zahtjevi(Glavna karakteristika dobro specifikovanog zahtjeva je da je jasan, tačan i koncizan.)
+ - Dizajn softvera(Kada je softverski document specifikovan pristupa se softverskom dizajnu koji je učestalo baziran na top-down metodu.)
+ - Implementacija softvera(Odluka o izboru implementacionog sredstva je jedna od najvažnijih za projekat. Implementacija softvera (SW) obuhvata odluku između mogućnosti implementacije novog sistema koristeći postojeće aplikacijone pakete ili podesan specijalizovani softver.)
+ - Održavanje softvera(Prije se mnogo više trošilo na održavanje i ispravljanje prethodno napisanih programa. Danas su ti troškovi smanjeni bolje napisanim programima.)
+
+15. Definisanje zahtjeva iz dokumenata
+(Bilo na: Geodezija)
+Jedna od četiri podaktivnosti definisanja zahtjeva korisnika (iz dokumenata, intervjuom, matrica odnosa, analiza zahtjeva). To je pogled odozdo nagore i ima globalni karakter, jer se prikupljaju dokumenta iz cijele firme. Ako u firmi postoje službe za organizacione propise i interne standarde, prikupljanje je olakšano; u suprotnom ova aktivnost može veoma dugo trajati.
+Prikupljaju se:
+
+ - ulazna dokumenta,
+ - izlazna dokumenta,
+ - uzorci izvještaja,
+ - organizacioni propisi i dr.
+Opasnost: mogu se prikupiti netačne informacije koje opisuju zastarjeli način rada, pa treba stalno provjeravati da li je dobijena posljednja verzija dokumentacije.
+Za prikupljenu dokumentaciju odgovara se na pitanja: odakle potiču podaci; kako su dobijeni; koliki su maksimum i minimum podataka u praksi; da li se unose tačni i kompletni podaci; kako se i koliko često koriste; koliko je tačan izlaz danas; u kom obliku je prikazan; kada se izrađuje i koliko često; koliki su obim i broj kopija; kome se upućuje; šta startuje izlaz; koja se poboljšanja mogu uvesti.
+Primjer – „Karton isplata“: dokument za evidentiranje prevodilačkih poslova. Ima nedorečenosti, jer nema „rubrika“ za sve zahtjeve korisnika; rubrika „Napomena“ ili „Opis“ pokazuje da projektant dokumenta ne poznaje problematiku i da podaci nisu ažurni.
+
+16. Neidentifikujuća veza
+(Bilo na: Geodezija, Građevinarstvo B)
+Svaki primjerak entiteta “dijete” se može jedinstveno identifikovati bez znanja veze sa primjerkom entiteta “roditelj”.Prikazuje se isprekidanom linijom koja povezuje entitet “roditelj” i entitet “dijete” sa tačkom na strani entiteta “dijete”.
+Neidentifikujuća ili slaba veza zavisi od načina definisanja ključeva od “roditelj” ka “dijete” na dva načina:
+
+ - kao obavezna neidentifikujuća veza i
+ - kao neobavezna (opciona) neidentifikujuća veza.
+Ako je veza obavezna(No Nulls ili Mandatory) iz perspektive “roditelj”, onda je “dijete” egzistencijalno zavisno od “roditelj” (prethodna slika).
+No Nulls ili Mandatory znači da je obavezan unos prenesenog ključa entiteta “roditelj” u okviru entiteta “dijete”.
+Ako je veza neobavezna(Not Allowed ili Optional) tada “dijete” niti je egzistencijalno niti identifikaciono zavisno, ali poštuje tu vezu. Not Allowed ili Optional znači da nije obavezan unos prenesenog ključa entiteta “roditelj” u okviru entiteta “dijete”.
+ERwin koristi romb (diamond) da bi naznačio slučaj egzistencijalne i identifikacione nezavisnosti.
+Romb može postojati samo u slabim vezama.
+
+17. Zašto su Bulova algebra i tranzistor važni za razvoj računara?
+(Bilo na: Građevinarstvo B)
+Bulova algebra (Džordž Bul, XIX vijek) formalizovala je logiku sa dvije vrijednosti (tačno/netačno, 1/0) i operacijama AND, OR i NOT. Pošto računar radi sa dva stanja, Bulova algebra je postala matematička osnova digitalnih kola: svaka logička operacija se ostvaruje kolom, a od njih se grade sabirači, memorija i procesori. Linija razvoja: formalna logika → digitalna kola → procesori.
+Tranzistor (1947) je elektronski prekidač koji ostvaruje ta dva stanja. Zamijenio je elektronske lampe (ENIAC ih je imao 18.000), pa su računari postali manji, pouzdaniji, brži i energetski efikasniji. 1954. silicijumski tranzistor (Texas Instruments) snižava cijenu; 1958. Kilby i Noyce razvijaju integrisana kola; 1971. Intel 4004, prvi mikroprocesor („računar na jednom čipu“).
+Zaključak: Bulova algebra daje logiku po kojoj računar radi, a tranzistor fizički način da se ta logika izvede masovno i jeftino – zajedno su omogućili savremeni računar.
+
+18. Razlika između tradicionalnog programiranja i mašinskog učenja
+(Bilo na: Građevinarstvo B)
+Tradicionalno programiranje: programer ručno piše pravila (algoritam); računar ih primjenjuje na podatke i daje rezultat: pravila + podaci → rezultat.
+Mašinsko učenje (ML): računaru se daju podaci i poznati rezultati (primjeri), a on sam „uči“ pravila u obliku modela: podaci + rezultati → naučeni model, koji zatim predviđa rezultat za nove podatke.
+Razlike: kod tradicionalnog programiranja pravila su eksplicitna i ponašanje predvidivo; kod ML-a pravila su naučena iz podataka, model može raditi i za probleme gdje je pravila teško napisati (prepoznavanje slike, govora), ali zavisi od kvaliteta podataka i može griješiti. Napredak su donijeli duboko učenje (neuronske mreže) i GPU za masovnu paralelnu obradu.
+
+19. Relevantnost, tačnost i pouzdanost informacije
+(Bilo na: Građevinarstvo B)
+Relevantnost informacije:
+Relevantnost je najvažnija osobina informacije: koliko informacija odgovara korisničkim potrebama. Objektivni kriteriji relevantnosti su:
+
+ - veza sa poslovnom strategijom;
+ - veza sa poslovnim aktivnostima;
+ - mjera dobitka od upotrebe informacije;
+ - uklapanje u koncept upravljanja.
+Ukupna vrijednost skupa povezanih informacija veća je od zbira njihovih pojedinačnih vrijednosti.
+Tačnost, preciznost i pouzdanost informacije:
+
+ - Tačnost: informacija nema odstupanja od stvarnog stanja.
+ - Preciznost: mjera tačnosti, odnosno dopušteno odstupanje. Zavisi od osjetljivosti na pogrešku i od odnosa troškova i koristi. Obično se uzima prihvatljiv nivo preciznosti.
+ - Pouzdanost: mjera istinitosti, izražena vjerovatnoćom tačnosti.
+
+20. Aplikativni softver
+(Bilo na: Građevinarstvo B)
+Vrste aplikativnog softvera su: opšte namjene (tekst, tabele, e-pošta), poslovni, stručni i tehnički, obrazovni i naučni, te zabavni.
+
+ - ERP: integrisani paket koji sve poslovne procese firme povezuje u jednu zajedničku bazu podataka. Primjeri su SAP, Oracle i Microsoft Dynamics.
+ - CRM: upravljanje odnosima sa klijentima, sa svim podacima o klijentu na jednom mjestu.
+ - CAD: računarom potpomognuto projektovanje, za 2D crteže i osnovne 3D modele.
+ - BIM: inteligentni 3D model pun podataka o objektu kroz cijeli njegov životni ciklus.
+
+21. Vještačka inteligencija kao dio softvera
+(Bilo na: Građevinarstvo B)
+AI se u softveru pojavljuje kao ekspertni i prediktivni sistemi, mašinsko učenje, generativna AI i AI ugrađen u postojeće alate (pretraga, preporuke, asistenti). Rizici su greške, pristrasnost podataka, privatnost, sigurnost, autorska prava i potreba za ljudskom provjerom. AI je skup pristupa i tehnika, a ne jedna vrsta programa.
+
+22. Vlasnički softver, otvoreni kôd, freeware i shareware
+(Bilo na: Građevinarstvo B)
+- Vlasnički: korišćenje uređuje licenca vlasnika, a kôd nije javan.
+ - Otvoreni kôd: izvorni kôd je dostupan pod licencom.
+ - Slobodan softver: sloboda da se program pokreće, proučava, mijenja i dijeli.
+ - Freeware: besplatan, ali kôd nije nužno otvoren.
+ - Shareware: probna verzija, uz ograničenja ili naknadu za punu verziju.
+„Besplatan” i „otvorenog kôda” nisu sinonimi.
+
+23. Model prototipa
+(Bilo na: Građevinarstvo B)
+Dobre osobine metodologije životnog ciklusa su:
+
+ - Integrisanos informacionog sistema
+ - Dobra dokumentovanost
+ - Praktično istovremenih završetak svih podsistema informacionog sistema
+ - Pojednostavljeno održavanje aplikacija informacionog sistema
+ - Mali rizik neuspjeha
+Nedostaci:
+
+ - Krajnji korisnik nije dovoljno uključen u process razvoja programskih proizvoda.
+ - Vremenski interval od početka projekta do primjenjivih rezultata je dosta dug.
+ - Česta je potreba da se precizni, metodološki kompleksni koraci izvode na osnovu nedovoljno precizno identifikovanih informacijonih zahtjeva.
+ - Ulaganje znatnih finansijskih sredstava dojednom.
+Ovaj pristup postaje u punoj mjeri praktično primjenjiv pojavom sveobuhvatnih i kvalitetnih projektantskih i programskih CASE proizvoda koji su integrisani sa okruženjem 4. generacije.
+
+24. Nezavisni entitet
+(Bilo na: Građevinarstvo B)
+Nezavisni entitet je objekat koji ima jednu osobinu koja ga može jednoznačno identifikovati, tj. nezavisni entiteti imaju vlastitu identifikaciju (ne zavise od drugih entiteta). Grafički se prikazuju pravougaonikom u okviru koga se upisuje naziv tipa entiteta u jednini.
+
+25. Primarni ključ
+(Bilo na: Građevinarstvo B)
+Atributi ili grupe atributa koji mogu biti izabrani kao primarni ključevi nazivaju se “atributi kandidati za ključ”. Kandidat za ključ mora jedinstveno da identifikuje svaki primjerak entiteta. Slijedi da nijedan dio primarnog ključa ne može biti NULL, odnosno prazan (empty) ili nedostajući (missing). Od kandidata za ključeve bira se jedan koji se naziva primarniključ.
+Izbor atributa za primarniključ zavisi:
+
+ - Naći atribut koji neće mijenjati vrijednost za vrijeme “života” svakog primjerka entiteta, jer ključ određuje identitet primjerka entiteta,
+ - Treba tražiti razumno male ključeve (jedan atribut),
+ - Izbjegavati upotrebu “inteligentnih” ključeva (npr. gdje struktura brojeva identifikuje grupisanje, lociranje, klasifikaciju, datume itd.)
