@@ -107,6 +107,11 @@ dialog#dlg::backdrop{background:rgba(10,15,20,.55)}
 .foot{margin-top:40px;padding-top:12px;border-top:1px solid var(--fk-rule);font-size:13.5px;color:var(--fk-ink2);max-width:80ch}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.mode{transition:none}.mode:hover{transform:none}}
 
+/* K1 / K2 */
+#ktabs{margin:0 0 8px;border-bottom:3px solid var(--fk-ink)}
+#ktabs button{font-size:19px!important;font-weight:700!important;padding:9px 16px!important}
+#ktabs button[aria-selected=true]{background:var(--fk-ink)!important;color:var(--fk-paper)!important}
+@media (max-width:440px){#ktabs button{font-size:16px!important;padding:8px 10px!important}}
 /* Informatika 2. kolokvijum */
 .k2modes{margin:0 0 10px}
 .k2toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
@@ -182,14 +187,14 @@ dialog#dlg::backdrop{background:rgba(10,15,20,.55)}
 <main class="page">
   <p class="fk-eyebrow">Informatika 1 · teorijski kolokvijumi</p>
   <h1 class="fk-h1">Kviz i kartice</h1>
-  <p class="fk-lede">Pitanja za kolokvijume iz Informatike 1: <b>kviz</b> sa četiri ponuđena odgovora, <b>kartice</b> sa odgovorom na poleđini, liste sa odgovorima i PDF za štampu. Za popravni otvori tab <b>Popravni za informatiku</b>, a za drugi kolokvijum tab <b>Informatika 2. kolokvijum</b>.</p>
+  <p class="fk-lede">Pitanja za kolokvijume iz Informatike 1: <b>kviz</b> sa četiri ponuđena odgovora, <b>kartice</b> sa odgovorom na poleđini, liste sa odgovorima i PDF za štampu. Gore biraš <b>K1</b> (1. kolokvijum i popravni) ili <b>K2</b> (2. kolokvijum).</p>
 
+  <div class="fk-tabs ktop" role="tablist" id="ktabs" aria-label="Kolokvijum"><button role="tab" data-k="1" aria-selected="true">K1 · 1. kolokvijum</button><button role="tab" data-k="2" aria-selected="false">K2 · 2. kolokvijum</button></div>
   <div class="fk-tabs" role="tablist" id="tabs">
     <button role="tab" data-l="l1" aria-selected="true">51 pitanje</button>
     <button role="tab" data-l="l2" aria-selected="false">136 pitanja</button>
     <button role="tab" data-l="t" aria-selected="false">★ Sa testova</button>
     <button role="tab" data-l="p" aria-selected="false">Popravni za informatiku</button>
-    <button role="tab" data-l="k2" aria-selected="false">Informatika 2. kolokvijum</button>
   </div>
 
   <section id="home">
@@ -233,7 +238,7 @@ dialog#dlg::backdrop{background:rgba(10,15,20,.55)}
   </section>
 
   <section id="k2" class="hide">
-    <div class="k2sets" id="k2sets"><button data-s="m" aria-pressed="true">Moguća pitanja<small>122 pitanja iz 6 prezentacija</small></button><button data-s="p" aria-pressed="false">Pitanja od prošle godine<small>pitanja sa prošlogodišnjeg kolokvijuma</small></button></div>
+    <div class="k2sets" id="k2sets"><button data-s="m" aria-pressed="true">Odgovori sa prezentacija<small>122 moguća pitanja iz 6 prezentacija</small></button><button data-s="p" aria-pressed="false">Odgovori od prošle godine<small>65 pitanja sa prošlogodišnjeg kolokvijuma</small></button></div>
     <p class="note" id="k2setnote"></p>
     <div class="fk-tabs k2modes" role="tablist" id="k2tabs"><button role="tab" data-m="a" aria-selected="true">Puni odgovori</button><button role="tab" data-m="k" aria-selected="false">Skraćeni odgovori</button><button role="tab" data-m="ai" aria-selected="false">Puni + slike</button><button role="tab" data-m="ki" aria-selected="false">Skraćeni + slike</button></div>
     <p class="note" id="k2note"></p>
@@ -346,12 +351,13 @@ const NOTES = {
 };
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-let L = 'l1';
+let L = 'l1', LK1 = 'l1';
 try { const s = localStorage.getItem('inf-list'); if (s === 'l1' || s === 'l2' || s === 't' || s === 'p' || s === 'k2') L = s; } catch (e) {}
 
 function show(id) {
   ['home', 'quizSet', 'quiz', 'quizEnd', 'cardSet', 'cards', 'listView', 'tests', 'popravni', 'k2'].forEach(s => $(s).classList.toggle('hide', s !== id));
-  $('tabs').classList.toggle('hide', id !== 'home' && id !== 'tests' && id !== 'popravni' && id !== 'k2');
+  $('tabs').classList.toggle('hide', id !== 'home' && id !== 'tests' && id !== 'popravni');
+  $('ktabs').classList.toggle('hide', id !== 'home' && id !== 'tests' && id !== 'popravni' && id !== 'k2');
   window.scrollTo({ top: 0 });
 }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -366,6 +372,8 @@ function pool(sel) { const v = sel.value; return LISTS[L].filter(o => !v || o.g 
 function setList(l) {
   L = l; try { localStorage.setItem('inf-list', l); } catch (e) {}
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.l === l));
+  document.querySelectorAll('#ktabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === (l === 'k2' ? '2' : '1')));
+  if (l !== 'k2') LK1 = l;
   if (l === 't') { renderTests(); show('tests'); return; }
   if (l === 'p') { renderPop(); show('popravni'); return; }
   if (l === 'k2') { renderK2(); show('k2'); return; }
@@ -381,6 +389,7 @@ document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => 
 }));
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setList(b.dataset.l); });
+$('ktabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setList(b.dataset.k === '2' ? 'k2' : (LK1 || 'l1')); });
 const label = o => (L === 'l1' ? 'Pitanje ' : 'Pitanje ') + o.n + (o.orig ? ' · sa spiska br. ' + o.orig : o.izvor ? ' · dodatno · ' + o.izvor : '');
 const tags = o => (o.p ? '<span class="tag w">provjeri</span>' : '') + (L === 'l2' ? '<span class="tag">' + esc(o.g) + '</span>' : '');
 
